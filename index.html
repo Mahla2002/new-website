@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mirava — آینه‌های نرم‌افزاری</title>
+    <meta
+      name="description"
+      content="فهرست زنده و پایش لحظه‌ای میرورهای نرم‌افزاری ایران برای دسترسی سریع‌تر به پکیج‌ها، مخازن لینوکس و رجیستری‌های کانتینر."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <!-- Sticky Architectural Topbar (3-zone contract) -->
+    <nav class="topbar" aria-label="ناوبری">
+      <div class="topbar-inner">
+        <a class="brand-mark" href="index.html" aria-label="Mirava">
+          <span class="logo-badge">
+            <img src="images/logo.svg" alt="" referrerpolicy="no-referrer" />
+          </span>
+          <span>Mirava</span>
+        </a>
+
+        <div class="site-nav">
+          <a href="index.html" aria-current="page" data-i18n="navHome">خانه</a>
+          <a href="#checker" data-i18n="navChecker">بررسی میرور</a>
+          <a href="#mirrors" data-i18n="navMirrors">میرورها</a>
+          <a href="#status" data-i18n="navStatus">وضعیت</a>
+          <a href="about.html" data-i18n="navAbout">درباره</a>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="langToggle" class="lang-toggle" type="button">EN</button>
+          <button id="suggestBtn" class="topbar-cta" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span data-i18n="suggestMirror">پیشنهاد میرور</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Flagship Hero & Architectural Mirror Inspector -->
+      <header id="checker" class="hero hero-head">
+        <div class="hero-head-inner">
+          <div class="hero-head-top">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="eyebrow-mark" aria-hidden="true"></span>
+                <span data-i18n="heroEyebrow">پایش زنده مخازن نرم‌افزاری ایران</span>
+              </div>
+              <h1 data-i18n="heroTitle">
+                دسترسی سریع و پایدار به آینه‌های نرم‌افزاری.
+              </h1>
+              <p class="hero-sub" data-i18n="heroText">
+                فهرست زنده‌ای از میرورهای نرم‌افزاری ایران برای دسترسی سریع‌تر و
+                قابل اتکاتر به پکیج‌ها، مخازن و ابزارهای توسعه.
+              </p>
+            </div>
+
+            <div class="hero-lead-aside">
+              <div class="hero-metrics" aria-label="Live telemetry summary">
+                <div class="metric-cell">
+                  <strong id="heroMirrorCount">—</strong>
+                  <span data-i18n="heroMetricMirrors">میرور ثبت‌شده</span>
+                </div>
+                <div class="metric-cell metric-cell-live">
+                  <strong><span class="live-beacon" aria-hidden="true"></span><span id="heroOnlineCount">—</span></strong>
+                  <span data-i18n="heroMetricOnline">آنلاین</span>
+                </div>
+                <div class="metric-cell">
+                  <strong class="mono">15s</strong>
+                  <span data-i18n="heroMetricInterval">بازه پایش زنده</span>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="#mirrors" class="hero-flat-link">
+                  <span data-i18n="browseMirrors">مشاهده فهرست میرورها</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a
+                  href="https://check.miravaorg.ir/docs"
+                  target="_blank"
+                  rel="noopener"
+                  class="hero-flat-link"
+                >
+                  <span data-checker-i18n="apiDocs">مرجع API</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified Architectural Command Console -->
+          <div class="inspector-stage">
+            <span class="stage-tick stage-tick-tl" aria-hidden="true"></span>
+            <span class="stage-tick stage-tick-tr" aria-hidden="true"></span>
+            <span class="stage-tick stage-tick-bl" aria-hidden="true"></span>
+            <span class="stage-tick stage-tick-br" aria-hidden="true"></span>
+
+            <!-- Single-Line Control Rail: Ecosystems + Mode Switch -->
+            <div class="stage-rail">
+              <div class="tech-groups" role="group" aria-label="Ecosystem selector">
+                <div class="tech-group">
+                  <span class="tech-group-label" data-checker-i18n="groupOs">سیستم‌عامل</span>
+                  <div class="tech-chips">
+                    <button type="button" class="tech-chip" data-tech="ubuntu">Ubuntu</button>
+                    <button type="button" class="tech-chip" data-tech="debian">Debian</button>
+                    <button type="button" class="tech-chip" data-tech="pacman">Pacman</button>
+                  </div>
+                </div>
+                <div class="tech-group">
+                  <span class="tech-group-label" data-checker-i18n="groupLanguage">زبان‌ها</span>
+                  <div class="tech-chips">
+                    <button type="button" class="tech-chip" data-tech="npm">npm</button>
+                    <button type="button" class="tech-chip" data-tech="pypi">PyPI</button>
+                    <button type="button" class="tech-chip" data-tech="cargo">Cargo</button>
+                    <button type="button" class="tech-chip" data-tech="composer">Composer</button>
+                    <button type="button" class="tech-chip" data-tech="go">Go</button>
+                  </div>
+                </div>
+                <div class="tech-group">
+                  <span class="tech-group-label" data-checker-i18n="groupContainer">کانتینر</span>
+                  <div class="tech-chips">
+                    <button type="button" class="tech-chip" data-tech="docker">Docker</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="type-seg" role="group" aria-label="Check mode">
+                <button type="button" class="type-chip active" data-type="version" data-checker-i18n="typeVersion">نسخه پکیج</button>
+                <button type="button" class="type-chip" data-type="status" data-checker-i18n="typeStatus">وضعیت</button>
+                <button type="button" class="type-chip" data-type="speed" data-checker-i18n="typeSpeed">سرعت</button>
+              </div>
+            </div>
+
+            <!-- Command Input Spotlight & Sub-Rail -->
+            <form id="check-form" class="checker-command-form" autocomplete="off">
+              <div class="command-bar">
+                <label for="mirror-input" class="command-prefix" data-checker-i18n="mirrorUrl">آدرس میرور</label>
+                <input
+                  id="mirror-input"
+                  type="url"
+                  required
+                  spellcheck="false"
+                  dir="ltr"
+                  placeholder="https://npm.liara.ir"
+                />
+                <button
+                  id="copy-mirror"
+                  type="button"
+                  class="btn-ghost-icon"
+                  data-checker-title="copyHint"
+                  title="برای کپی کلیک کنید"
+                  aria-label="Copy mirror URL"
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                  </svg>
+                </button>
+                <button id="check-btn" type="submit" class="btn-primary checker-submit-btn">
+                  <span data-checker-i18n="checkBtn">اجرای بررسی</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="command-subrail">
+                <div class="command-params">
+                  <div class="checker-row" id="fields-name" hidden>
+                    <div class="checker-name-grid">
+                      <div class="param-field">
+                        <label for="name-input" id="name-label" data-checker-i18n="namePackage">نام پکیج</label>
+                        <input id="name-input" type="text" spellcheck="false" dir="ltr" placeholder="react" />
+                      </div>
+                      <div id="version-col" class="param-field">
+                        <label for="version-input" id="version-label" data-checker-i18n="versionPin">نسخه (اختیاری)</label>
+                        <input id="version-input" type="text" spellcheck="false" dir="ltr" placeholder="e.g. 18.3.1" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="checker-row" id="fields-apt" hidden>
+                    <div class="apt-grid">
+                      <div class="param-field">
+                        <label for="release-select" data-checker-i18n="aptRelease">سوئیت</label>
+                        <select id="release-select">
+                          <option value="noble">noble</option>
+                          <option value="jammy">jammy</option>
+                          <option value="focal">focal</option>
+                          <option value="bionic">bionic</option>
+                          <option value="bookworm">bookworm</option>
+                          <option value="bullseye">bullseye</option>
+                          <option value="trixie">trixie</option>
+                          <option value="stable">stable</option>
+                          <option value="oldstable">oldstable</option>
+                          <option value="testing">testing</option>
+                        </select>
+                      </div>
+                      <div class="param-field">
+                        <label for="component-select" data-checker-i18n="aptComponent">کامپوننت</label>
+                        <select id="component-select">
+                          <option value="main">main</option>
+                          <option value="universe">universe</option>
+                          <option value="restricted">restricted</option>
+                          <option value="multiverse">multiverse</option>
+                          <option value="contrib">contrib</option>
+                          <option value="non-free">non-free</option>
+                          <option value="non-free-firmware">non-free-firmware</option>
+                        </select>
+                      </div>
+                      <div class="param-field">
+                        <label for="arch-select" data-checker-i18n="aptArch">معماری</label>
+                        <select id="arch-select">
+                          <option value="amd64">amd64</option>
+                          <option value="arm64">arm64</option>
+                          <option value="i386">i386</option>
+                          <option value="armhf">armhf</option>
+                          <option value="ppc64el">ppc64el</option>
+                          <option value="s390x">s390x</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="checker-row" id="fields-speed" hidden>
+                    <div class="param-field param-field-compact">
+                      <label for="timeout-input" data-checker-i18n="timeoutLabel">مدت آزمون (ثانیه)</label>
+                      <input id="timeout-input" class="timeout-input" type="number" min="1" max="120" value="10" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="subrail-tools">
+                  <div id="mirror-suggestions" class="suggestion-chips"></div>
+                  <div class="preset-bar">
+                    <span class="preset-label" data-checker-i18n="presetLabel">آزمون سریع:</span>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-preset-tech="pypi"
+                      data-preset-type="version"
+                      data-preset-mirror="https://pip.liara.ir"
+                      data-preset-name="fastapi"
+                    >
+                      PyPI · fastapi
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-preset-tech="npm"
+                      data-preset-type="version"
+                      data-preset-mirror="https://npm.liara.ir"
+                      data-preset-name="react"
+                    >
+                      npm · react
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-preset-tech="ubuntu"
+                      data-preset-type="status"
+                      data-preset-mirror="https://repo.iut.ac.ir/ubuntu"
+                      data-preset-name=""
+                    >
+                      Ubuntu · status
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Integrated Split Output Stage -->
+            <div class="stage-output">
+              <div class="stage-result">
+                <div id="checker-idle" class="checker-idle">
+                  <div class="idle-head">
+                    <div class="idle-head-copy">
+                      <span class="idle-title" data-checker-i18n="idleTitle">آماده برای بررسی زنده</span>
+                      <span class="idle-desc" data-checker-i18n="idleSub">
+                        نتایج واقعی وضعیت، سرعت دانلود و تاریخچه نسخه‌ها بلافاصله اینجا نمایش داده می‌شود.
+                      </span>
+                    </div>
+                    <span id="idle-target" class="idle-target mono">npm · package</span>
+                  </div>
+                  <div class="idle-matrix">
+                    <div class="idle-row">
+                      <span class="idle-idx mono">01</span>
+                      <span class="k" data-checker-i18n="idleCapStatus">وضعیت اتصال</span>
+                      <span class="v" data-checker-i18n="idleCapStatusDesc">مسیر آزمون و پاسخ HTTP</span>
+                    </div>
+                    <div class="idle-row">
+                      <span class="idle-idx mono">02</span>
+                      <span class="k" data-checker-i18n="idleCapVersion">نسخه پکیج</span>
+                      <span class="v" data-checker-i18n="idleCapVersionDesc">نسخه فعلی و تاریخچه ثبت‌شده</span>
+                    </div>
+                    <div class="idle-row">
+                      <span class="idle-idx mono">03</span>
+                      <span class="k" data-checker-i18n="idleCapSpeed">سنجش سرعت</span>
+                      <span class="v" data-checker-i18n="idleCapSpeedDesc">نرخ واقعی دانلود بر حسب MB/s</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Result -->
+                <div id="result-card" class="checker-result-card" hidden>
+                  <div class="result-head">
+                    <span id="result-pill" class="status-pill checking" data-checker-i18n="checking">در حال بررسی...</span>
+                    <span id="result-registry" class="result-registry"></span>
+                  </div>
+                  <div id="result-body" class="result-body"></div>
+                  <div id="history-block" class="history-block" hidden>
+                    <h3 data-checker-i18n="historyTitle">تاریخچه نسخه‌ها</h3>
+                    <div id="history-list" class="history-list"></div>
+                  </div>
+                </div>
+
+                <div id="error-banner" class="error-banner" hidden></div>
+              </div>
+
+              <!-- Equivalent mirava-cli command -->
+              <div class="stage-cli">
+                <div id="cli-hint" class="cli-hint" hidden>
+                  <div class="cli-hint-head">
+                    <span class="cli-hint-title" data-checker-i18n="cliHintTitle">اجرا روی شبکه خودتان با mirava-cli</span>
+                    <button
+                      id="cli-copy"
+                      type="button"
+                      class="btn-ghost-icon btn-ghost-icon-sm"
+                      data-checker-title="copyHint"
+                      title="برای کپی کلیک کنید"
+                      aria-label="Copy CLI command"
+                    >
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                        <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <code id="cli-command" class="cli-command" dir="ltr"></code>
+                  <p class="cli-hint-note">
+                    <span data-checker-i18n="cliHintNote">این فرم بررسی را از سمت سرور اجرا می‌کند. برای سنجش دقیق روی شبکه خودتان، دستور بالا را با mirava-cli اجرا کنید:</span>
+                    <a href="https://github.com/MiravaOrg/mirava-cli" target="_blank" rel="noopener" class="mono">github.com/MiravaOrg/mirava-cli</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01. Architecture Bento Grid -->
+      <section id="architecture" class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01</span>
+            <h2 data-i18n="bentoTitle">معماری پایش و شاخص‌گذاری</h2>
+            <p class="section-subtitle" data-i18n="bentoSubtitle">
+              طراحی‌شده برای توسعه‌دهندگان و تیم‌های زیرساخت جهت یافتن سریع‌ترین مسیر پایدار به مخازن بسته.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-span-7">
+            <div class="bento-top">
+              <span class="bento-index">01.</span>
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 data-i18n="bento1Title">پایش دوگانه سمت مرورگر و سرور</h3>
+              <p data-i18n="bento1Desc">
+                وضعیت هر میرور و زیرمخزن هر ۱۵ ثانیه مستقیم از شبکه شما بررسی می‌شود و هم‌زمان در کنار داده‌های سمت سرور Uptime Kuma قرار می‌گیرد تا اختلاف ISPها فوراً مشخص شود.
+              </p>
+            </div>
+            <div class="bento-meta">
+              <span data-i18n="bento1Meta1">بازه بررسی ۱۵ ثانیه‌ای</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="bento1Meta2">تایید وضعیت تک‌به‌تک پکیج‌ها</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-5">
+            <div class="bento-top">
+              <span class="bento-index">02.</span>
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 data-i18n="bento2Title">پوشش کامل اکوسیستم‌های توسعه</h3>
+              <p data-i18n="bento2Desc">
+                دسته‌بندی دقیق مخازن سیستم‌عامل‌های لینوکس، رجیستری‌های کانتینر Docker و اکوسیستم‌هایی مانند PyPI، npm، Maven و Composer.
+              </p>
+            </div>
+            <div class="bento-meta">
+              <span>APT · PyPI · npm · Docker · Maven</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-5">
+            <div class="bento-top">
+              <span class="bento-index">03.</span>
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M7 8h10M7 12h6M7 16h8" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 data-i18n="bento3Title">ماتریس ۲۴ ساعته اتصال</h3>
+              <p data-i18n="bento3Desc">
+                ثبت ساعتی پایداری میرورهای شاخص در مرورگر با نمایش درصد دسترس‌پذیری و جزئیات وضعیت هر پکیج.
+              </p>
+            </div>
+            <div class="bento-meta">
+              <span data-i18n="bento3Meta1">پنجره ۲۴ ساعته</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="bento3Meta2">ذخیره‌سازی محلی بدون ردیابی</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-7">
+            <div class="bento-top">
+              <span class="bento-index">04.</span>
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <h3 data-i18n="bento4Title">متن‌باز و جامعه‌محور</h3>
+              <p data-i18n="bento4Desc">
+                فهرست کامل در فایل ساخت‌یافته mirror.json نگهداری می‌شود و کاربران می‌توانند میرورهای جدید را ثبت، بازبینی و در محیط خود میزبانی کنند.
+              </p>
+            </div>
+            <div class="bento-meta">
+              <span>mirror.json</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="bento4Meta2">ثبت پیشنهاد جامعه</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02. Mirror Directory -->
+      <section id="mirrors" class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02</span>
+            <h2 data-i18n="mirrors">فهرست میرورها</h2>
+          </div>
+          <span id="directoryCount" class="directory-count"></span>
+        </div>
+
+        <div class="controls-bar controls-section">
+          <div class="controls-top">
+            <div class="category-tabs" aria-label="دسته‌بندی میرورها">
+              <button
+                class="category-tab active"
+                type="button"
+                data-category="all"
+                data-i18n="categoryAll"
+              >
+                همه
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="operating-systems"
+                data-i18n="categoryOperatingSystems"
+              >
+                سیستم‌عامل‌ها
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="containers"
+                data-i18n="categoryContainers"
+              >
+                کانتینرها
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="packages"
+                data-i18n="categoryPackages"
+              >
+                پکیج‌ها
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-inputs">
+            <input
+              type="text"
+              id="mirrorSearchInput"
+              class="search-input"
+              placeholder="جست‌وجوی میرور..."
+              aria-label="جست‌وجوی میرور"
+            />
+            <div class="filters" aria-label="فیلترها">
+              <select
+                id="statusFilter"
+                class="filter-select"
+                aria-label="فیلتر وضعیت"
+              >
+                <option value="all" data-i18n="allStatuses">همه وضعیت‌ها</option>
+                <option value="iranian" data-i18n="iranianMirrors">ایرانی</option>
+                <option value="international" data-i18n="internationalMirrors">
+                  بین‌المللی
+                </option>
+                <option value="up" data-i18n="onlineOnly">فقط آنلاین</option>
+                <option value="down" data-i18n="offlineOnly">فقط آفلاین</option>
+                <option value="checking" data-i18n="checkingOnly">
+                  در حال بررسی
+                </option>
+              </select>
+              <select
+                id="packageFilter"
+                class="filter-select"
+                aria-label="فیلتر پکیج"
+              >
+                <option value="all" data-i18n="allPackages">همه پکیج‌ها</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="mirrorCards" class="mirror-grid"></div>
+      </section>
+
+      <!-- 03. Live Telemetry & Status Matrix -->
+      <section id="status" class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03</span>
+            <h2 data-i18n="radarTitle">رادار زنده و ماتریس اتصال</h2>
+            <p class="section-subtitle" data-i18n="radarSubtitle">
+              پایش مستمر توسط Uptime Kuma و ماتریس ۲۴ ساعته مرورگر
+            </p>
+          </div>
+          <div class="radar-mode-tabs" role="tablist" aria-label="Telemetry view mode">
+            <button
+              type="button"
+              id="viewMatrixBtn"
+              class="radar-mode-tab active"
+              role="tab"
+              aria-selected="true"
+              data-i18n="viewMatrix"
+            >
+              ماتریس ۲۴ ساعته
+            </button>
+            <button
+              type="button"
+              id="viewKumaBtn"
+              class="radar-mode-tab"
+              role="tab"
+              aria-selected="false"
+              data-i18n="viewKuma"
+            >
+              رادار Uptime Kuma
+            </button>
+          </div>
+        </div>
+
+        <div id="statusGrid" class="status-grid"></div>
+
+        <div class="radar-frame-wrap" id="radarIframeWrap" hidden>
+          <iframe
+            id="radarFrame"
+            src="https://status.miravaorg.ir/status/default"
+            class="radar-frame"
+            title="Mirava Live Mirror Radar"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-popups"
+          ></iframe>
+        </div>
+
+        <div class="radar-actions-row">
+          <a
+            class="radar-external-link"
+            href="https://status.miravaorg.ir/status/default"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="مشاهده رادار کامل در پنجره جدید"
+          >
+            <span class="radar-button-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3a9 9 0 1 0 9 9 1 1 0 1 0-2 0 7 7 0 1 1-7-7 1 1 0 1 0 0-2Zm1 4a1 1 0 0 0 0 2 2 2 0 1 1-2 2 1 1 0 1 0-2 0 4 4 0 1 0 4-4Zm0 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+                />
+              </svg>
+            </span>
+            <span data-i18n="openFullRadar">مشاهده رادار کامل</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 04. Support -->
+      <section id="support" class="section support-section reveal">
+        <div class="support-card">
+          <div class="support-copy">
+            <span class="section-index">04</span>
+            <h2 data-i18n="paymentGateway">راه‌های حمایت مالی</h2>
+            <p data-i18n="supportText">
+              اگر میراوا برای شما مفید بوده، می‌توانید در نگهداری و توسعه آن حمایت
+              کنید.
+            </p>
+          </div>
+          <div class="donation-panel">
+            <div class="donation-buttons">
+              <a
+                class="payment-btn"
+                href="https://daramet.com/mirava"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Mirava rial payment gateway"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Zm2 1.2h14V7.5a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5v1.2Zm0 3v4.8a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-4.8H5Zm2.2 3.1h4.2v1.4H7.2v-1.4Z"
+                  />
+                </svg>
+                <span data-i18n="payBtn">پرداخت ریالی</span>
+              </a>
+            </div>
+            <div class="crypto-list" dir="ltr" aria-label="Crypto donation addresses">
+              <div><strong>BTC</strong><code>bc1qlyvjpynewlhhhks4ggrvre2p9sceap93rrkff4</code></div>
+              <div><strong>ETH</strong><code>0x68fd4b097f0b17FC2Ad152a6D1f841413cb815DD</code></div>
+              <div><strong>TRX</strong><code>TQwXwPJQ8kAUTBYb4LhmDVwcifvsz8NbMz</code></div>
+              <div><strong>USDT BEP20</strong><code>0x68fd4b097f0b17FC2Ad152a6D1f841413cb815DD</code></div>
+              <div><strong>USD Polygon</strong><code>0x68fd4b097f0b17FC2Ad152a6D1f841413cb815DD</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Contributors -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-index">05</span>
+            <h2 data-i18n="contributors">مشارکت‌کننده‌ها</h2>
+          </div>
+        </div>
+
+        <div class="contributors" id="contributors"></div>
+
+        <p class="thanks">
+          <span data-i18n="thanks"
+            >ساخته شده توسط کسانی که به اینترنت آزاد و باز باور دارند.</span
+          >
+        </p>
+      </section>
+    </main>
+
+    <!-- Formal Multi-Column Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand-mark" href="index.html" aria-label="Mirava">
+              <span class="logo-badge logo-badge-lg">
+                <img src="images/logo.svg" alt="" referrerpolicy="no-referrer" />
+              </span>
+              <span>Mirava</span>
+            </a>
+            <p class="footer-brand-desc" data-i18n="footerDesc">
+              فهرست آزاد و جامعه‌محور میرورهای نرم‌افزاری برای دسترسی سریع و مطمئن به مخازن بسته و ابزارهای توسعه.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footerColNav">DIRECTORY</h4>
+            <ul class="footer-links">
+              <li><a href="index.html" data-i18n="navHome">خانه</a></li>
+              <li><a href="#mirrors" data-i18n="navMirrors">میرورها</a></li>
+              <li><a href="#status" data-i18n="navStatus">وضعیت</a></li>
+              <li><a href="about.html" data-i18n="navAbout">درباره</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footerColResources">RESOURCES</h4>
+            <ul class="footer-links">
+              <li><a href="mirror.json" target="_blank" rel="noopener">mirror.json</a></li>
+              <li><a href="admin.html" data-i18n="footerAdmin">پنل مدیریت</a></li>
+              <li><a href="https://status.miravaorg.ir/status/default" target="_blank" rel="noopener">Uptime Kuma</a></li>
+              <li><a href="#support" data-i18n="navDonate">حمایت</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-text">
+            <span data-i18n="footerText">
+              © Mirava • متن‌باز • آزادی از مسیر دسترسی • قدرت گرفته شده از
+            </span>
+            <a
+              href="https://paasta.cloud/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Paasta Cloud"
+            >
+              <img
+                src="images/pastacloud-logo.png"
+                alt="Paasta Cloud"
+                width="18"
+                height="18"
+                referrerpolicy="no-referrer"
+              />
+              <span>پاستاکلود</span>
+            </a>
+          </div>
+
+          <div class="social-links" aria-label="Mirava social links">
+            <a
+              href="https://t.me/miravaorg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Mirava Telegram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L6 13.4 1.1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.6.2 1.4 1.2Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/MiravaOrg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Mirava GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.2-3.5-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.7-1.3-2.3-.3-4.7-1.2-4.7-5A3.9 3.9 0 0 1 6.6 8.8c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.5 9.5 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1.1 2.7c0 3.9-2.4 4.7-4.7 5 .4.3.7 1 .7 2V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://x.com/Miravaorg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Mirava on X"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M14.5 10.3 22 2h-1.8l-6.5 7.2L8.5 2H2.5l7.9 10.9L2.5 22h1.8l6.9-7.7 5.5 7.7h6L14.5 10.3Zm-2.4 2.6-.8-1.1L5 3.4h2.7l5.1 6.9.8 1.1 6.6 9.1h-2.7l-5.4-7.6Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Suggestion Modal -->
+    <div id="suggestionModal" class="modal">
+      <div class="modal-content">
+        <button type="button" class="close-modal" aria-label="Close">&times;</button>
+        <h2 data-i18n="suggestTitle">پیشنهاد میرور جدید</h2>
+        <form id="suggestionForm">
+          <div class="form-group">
+            <label for="mirrorName" data-i18n="mirrorName">نام میرور *</label>
+            <input
+              type="text"
+              id="mirrorName"
+              name="name"
+              required
+              placeholder="مثلا: University of Tehran Mirror"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mirrorUrl" data-i18n="mirrorUrl">آدرس میرور *</label>
+            <input
+              type="url"
+              id="mirrorUrl"
+              name="url"
+              required
+              placeholder="https://example.com/mirror"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mirrorDesc" data-i18n="mirrorDesc">توضیح *</label>
+            <textarea
+              id="mirrorDesc"
+              name="description"
+              required
+              placeholder="این میرور چه پکیج‌ها یا سرویس‌هایی را پوشش می‌دهد؟"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="mirrorPackages" data-i18n="mirrorPackages"
+              >پکیج‌ها / مخازن، جدا شده با کاما *</label
+            >
+            <input
+              type="text"
+              id="mirrorPackages"
+              name="packages"
+              required
+              placeholder="e.g., apt, pypi, npm, docker"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="submitterName" data-i18n="yourName"
+              >نام شما (اختیاری)</label
+            >
+            <input
+              type="text"
+              id="submitterName"
+              name="submitter"
+              placeholder="How should we credit you?"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="submitterEmail" data-i18n="yourEmail"
+              >ایمیل شما (اختیاری)</label
+            >
+            <input
+              type="email"
+              id="submitterEmail"
+              name="email"
+              placeholder="we won't spam you"
+            />
+          </div>
+
+          <button type="submit" class="submit-suggestion">
+            <span data-i18n="submitSuggestion">ثبت پیشنهاد</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="copyToast" class="copy-toast">
+      <span data-i18n="copied">لینک کپی شد.</span>
+    </div>
+    <div id="suggestionToast" class="copy-toast">
+      <span data-i18n="suggestionDone">پیشنهاد با موفقیت ثبت شد.</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="checker.js" defer></script>
+    <script src="suggestion.js"></script>
+  </body>
+</html>
