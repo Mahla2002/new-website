@@ -146,14 +146,14 @@
         apt: true,
         name_required: false,
         name_optional: true,
-        default_mirror: "https://repo.iut.ac.ir/ubuntu",
+        default_mirror: "https://mirror.aminidc.com/ubuntu",
         name_label: "Package",
         suggestions: [
-          "https://repo.iut.ac.ir/ubuntu",
-          "https://mirrors.pardisco.co/ubuntu",
-          "https://mirror.shatel.ir/ubuntu",
+          "https://mirror.aminidc.com/ubuntu",
+          "https://mirror.arvancloud.ir/ubuntu",
+          "https://mirror.iranserver.com/ubuntu",
           "https://mirror.mobinhost.com/ubuntu",
-          "https://mirrors.hyperclouds.ir/ubuntu",
+          "https://repo.hmirror.ir/ubuntu",
         ],
       },
       debian: {
@@ -164,14 +164,14 @@
         apt: true,
         name_required: false,
         name_optional: true,
-        default_mirror: "https://repo.iut.ac.ir/debian",
+        default_mirror: "https://mirror.aminidc.com/debian",
         name_label: "Package",
         suggestions: [
-          "https://repo.iut.ac.ir/debian",
-          "https://mirrors.pardisco.co/debian",
-          "https://mirror.shatel.ir/debian",
+          "https://mirror.aminidc.com/debian",
+          "https://mirror.arvancloud.ir/debian",
+          "https://mirror.iranserver.com/debian",
           "https://mirror.mobinhost.com/debian",
-          "https://mirrors.hyperclouds.ir/debian",
+          "https://repo.hmirror.ir/debian",
         ],
       },
       pacman: {
@@ -182,10 +182,10 @@
         apt: false,
         name_required: false,
         name_optional: true,
-        default_mirror: "https://repo.iut.ac.ir/archlinux",
+        default_mirror: "https://mirror.arvancloud.ir/archlinux",
         name_label: "Package",
         suggestions: [
-          "https://repo.iut.ac.ir/archlinux",
+          "https://mirror.arvancloud.ir/archlinux",
           "https://mirror.mobinhost.com/archlinux",
         ],
       },
@@ -197,12 +197,13 @@
         apt: false,
         name_required: true,
         name_optional: true,
-        default_mirror: "https://npm.liara.ir",
+        default_mirror: "https://repo.hmirror.ir/npm",
         name_label: "Package",
         suggestions: [
-          "https://npm.liara.ir",
-          "https://npm.runflare.com",
-          "https://mirrors.pardisco.co/npm",
+          "https://repo.hmirror.ir/npm",
+          "https://package-mirror.liara.ir/repository/npm",
+          "https://npm.mobinhost.com",
+          "https://npm.iranserver.com/repository/npm",
         ],
       },
       pypi: {
@@ -213,12 +214,13 @@
         apt: false,
         name_required: true,
         name_optional: true,
-        default_mirror: "https://pip.liara.ir",
+        default_mirror: "https://mirror-pypi.runflare.com",
         name_label: "Package",
         suggestions: [
-          "https://pip.liara.ir",
-          "https://pypi.runflare.com",
-          "https://mirrors.pardisco.co/pypi",
+          "https://mirror-pypi.runflare.com",
+          "https://repo.hmirror.ir/python",
+          "https://package-mirror.liara.ir/repository/pypi",
+          "https://pypi.iranserver.com/repository/pypi",
         ],
       },
       cargo: {
@@ -229,9 +231,12 @@
         apt: false,
         name_required: true,
         name_optional: true,
-        default_mirror: "https://mirrors.hyperclouds.ir/crates.io-index",
+        default_mirror: "https://mirror.wecan-co.ir/repository/cargo",
         name_label: "Crate",
-        suggestions: ["https://mirrors.hyperclouds.ir/crates.io-index"],
+        suggestions: [
+          "https://mirror.wecan-co.ir/repository/cargo",
+          "https://mirror-cargo.pkg.shecan.ir/index",
+        ],
       },
       composer: {
         tech: "composer",
@@ -253,9 +258,10 @@
         apt: false,
         name_required: true,
         name_optional: true,
-        default_mirror: "https://mirrors.pardisco.co/goproxy",
+        default_mirror: "https://repo.hmirror.ir/go",
         name_label: "Module",
         suggestions: [
+          "https://repo.hmirror.ir/go",
           "https://mirrors.pardisco.co/goproxy",
           "https://mirrors.hyperclouds.ir/goproxy",
         ],
@@ -268,9 +274,15 @@
         apt: false,
         name_required: true,
         name_optional: false,
-        default_mirror: "https://docker.liara.ir",
+        default_mirror: "https://docker.mobinhost.com",
         name_label: "Image",
-        suggestions: ["https://docker.liara.ir", "https://docker.mobinhost.com"],
+        suggestions: [
+          "https://docker.mobinhost.com",
+          "https://docker.iranserver.com",
+          "https://hub.mecan.ir",
+          "https://docker.kernel.ir",
+          "https://docker-mirror.liara.ir",
+        ],
       },
     },
   };
@@ -400,7 +412,7 @@
     if (!state.tech) return "";
     const mirror =
       mirrorInput.value.trim() || mirrorInput.placeholder || "<mirror-url>";
-    const parts = ["mirava-cli", state.tech];
+    const parts = ["mirava", state.tech];
 
     if (state.type === "version") {
       parts.push("package", mirror);
