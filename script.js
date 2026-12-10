@@ -135,6 +135,18 @@ const translations = {
     viewMatrix: "ماتریس ۲۴ ساعته",
     viewKuma: "رادار Uptime Kuma",
     openFullRadar: "مشاهده رادار کامل",
+    navMcp: "MCP",
+    mcpTitle: "اتصال MCP به ایجنت‌های هوش مصنوعی",
+    mcpSubtitle:
+      "سرور MCP میراوا ابزارهای بررسی میرور — وضعیت، سرعت و نسخه پکیج‌ها — را مستقیم به ایجنت شما می‌دهد. آدرس زیر را در کلاینت موردنظر ثبت کنید.",
+    mcpEndpointLabel: "آدرس سرور MCP",
+    mcpHintClaudeCode: "در ترمینال اجرا کنید:",
+    mcpHintCodex: "این بلوک را به ~/.codex/config.toml اضافه کنید:",
+    mcpHintClaudeDesktop:
+      "تنظیمات ← Connectors ← Add custom connector و آدرس را وارد کنید؛ یا در claude_desktop_config.json:",
+    mcpHintChatgpt:
+      "در تنظیمات، بخش Apps & Connectors (با فعال‌بودن Developer Mode) گزینه Create a custom connector را بزنید و آدرس زیر را ثبت کنید:",
+    mcpHintOpencode: "این بلوک را به opencode.json پروژه اضافه کنید:",
   },
   en: {
     documentTitle: "Mirava — Free Mirrors",
@@ -263,6 +275,18 @@ const translations = {
     viewMatrix: "24h Matrix",
     viewKuma: "Uptime Kuma Radar",
     openFullRadar: "Open full radar",
+    navMcp: "MCP",
+    mcpTitle: "Connect AI Agents via MCP",
+    mcpSubtitle:
+      "The Mirava MCP server exposes mirror probes — status, speed and package versions — directly to your agent. Register the URL below in your client of choice.",
+    mcpEndpointLabel: "MCP server URL",
+    mcpHintClaudeCode: "Run this in your terminal:",
+    mcpHintCodex: "Add this block to ~/.codex/config.toml:",
+    mcpHintClaudeDesktop:
+      "Settings → Connectors → Add custom connector and paste the URL; or in claude_desktop_config.json:",
+    mcpHintChatgpt:
+      "In Settings → Apps & Connectors (Developer Mode enabled), choose Create a custom connector and register the URL below:",
+    mcpHintOpencode: "Add this block to your project's opencode.json:",
   },
 };
 

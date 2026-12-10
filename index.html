@@ -36,6 +36,7 @@
           <a href="#checker" data-i18n="navChecker">بررسی میرور</a>
           <a href="#mirrors" data-i18n="navMirrors">میرورها</a>
           <a href="#status" data-i18n="navStatus">وضعیت</a>
+          <a href="#mcp" data-i18n="navMcp">MCP</a>
           <a href="about.html" data-i18n="navAbout">درباره</a>
         </div>
 
@@ -621,11 +622,115 @@
         </div>
       </section>
 
-      <!-- 04. Support -->
+      <!-- 04. MCP Integration -->
+      <section id="mcp" class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04</span>
+            <h2 data-i18n="mcpTitle">اتصال MCP به ایجنت‌های هوش مصنوعی</h2>
+            <p class="section-subtitle" data-i18n="mcpSubtitle">
+              سرور MCP میراوا ابزارهای بررسی میرور — وضعیت، سرعت و نسخه پکیج‌ها — را مستقیم به ایجنت شما می‌دهد. آدرس زیر را در کلاینت موردنظر ثبت کنید.
+            </p>
+          </div>
+        </div>
+
+        <div class="mcp-card">
+          <div class="mcp-endpoint">
+            <div class="mcp-endpoint-info">
+              <span class="mcp-endpoint-label" data-i18n="mcpEndpointLabel">آدرس سرور MCP</span>
+              <div class="mcp-url-row">
+                <code id="mcpEndpointUrl" class="mono" dir="ltr">https://mcp.miravaorg.ir/mcp</code>
+                <button
+                  type="button"
+                  class="btn-ghost-icon mcp-copy-url"
+                  data-copy="url"
+                  data-checker-title="copyHint"
+                  title="برای کپی کلیک کنید"
+                  aria-label="Copy MCP server URL"
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mcp-tabs" role="tablist" aria-label="MCP clients">
+            <button type="button" class="mcp-tab active" role="tab" aria-selected="true" data-client="claude-code">Claude Code</button>
+            <button type="button" class="mcp-tab" role="tab" aria-selected="false" data-client="codex">Codex</button>
+            <button type="button" class="mcp-tab" role="tab" aria-selected="false" data-client="claude-desktop">Claude</button>
+            <button type="button" class="mcp-tab" role="tab" aria-selected="false" data-client="chatgpt">ChatGPT</button>
+            <button type="button" class="mcp-tab" role="tab" aria-selected="false" data-client="opencode">OpenCode</button>
+          </div>
+
+          <div class="mcp-panel" data-panel="claude-code">
+            <p class="mcp-hint" data-i18n="mcpHintClaudeCode">در ترمینال اجرا کنید:</p>
+            <div class="mcp-code">
+              <pre><code data-mcp-cmd="claude-code" dir="ltr"></code></pre>
+              <button type="button" class="btn-ghost-icon mcp-copy" data-copy="claude-code" data-checker-title="copyHint" title="برای کپی کلیک کنید" aria-label="Copy Claude Code command">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mcp-panel" data-panel="codex" hidden>
+            <p class="mcp-hint" data-i18n="mcpHintCodex">این بلوک را به ~/.codex/config.toml اضافه کنید:</p>
+            <div class="mcp-code">
+              <pre><code data-mcp-cmd="codex" dir="ltr"></code></pre>
+              <button type="button" class="btn-ghost-icon mcp-copy" data-copy="codex" data-checker-title="copyHint" title="برای کپی کلیک کنید" aria-label="Copy Codex config">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mcp-panel" data-panel="claude-desktop" hidden>
+            <p class="mcp-hint" data-i18n="mcpHintClaudeDesktop">تنظیمات ← Connectors ← Add custom connector و آدرس را وارد کنید؛ یا در claude_desktop_config.json:</p>
+            <div class="mcp-code">
+              <pre><code data-mcp-cmd="claude-desktop" dir="ltr"></code></pre>
+              <button type="button" class="btn-ghost-icon mcp-copy" data-copy="claude-desktop" data-checker-title="copyHint" title="برای کپی کلیک کنید" aria-label="Copy Claude Desktop config">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mcp-panel" data-panel="chatgpt" hidden>
+            <p class="mcp-hint" data-i18n="mcpHintChatgpt">در تنظیمات، بخش Apps &amp; Connectors (با فعال‌بودن Developer Mode) گزینه Create a custom connector را بزنید و آدرس زیر را ثبت کنید:</p>
+            <div class="mcp-code">
+              <pre><code data-mcp-cmd="chatgpt" dir="ltr"></code></pre>
+              <button type="button" class="btn-ghost-icon mcp-copy" data-copy="chatgpt" data-checker-title="copyHint" title="برای کپی کلیک کنید" aria-label="Copy MCP URL for ChatGPT">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mcp-panel" data-panel="opencode" hidden>
+            <p class="mcp-hint" data-i18n="mcpHintOpencode">این بلوک را به opencode.json پروژه اضافه کنید:</p>
+            <div class="mcp-code">
+              <pre><code data-mcp-cmd="opencode" dir="ltr"></code></pre>
+              <button type="button" class="btn-ghost-icon mcp-copy" data-copy="opencode" data-checker-title="copyHint" title="برای کپی کلیک کنید" aria-label="Copy OpenCode config">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Support -->
       <section id="support" class="section support-section reveal">
         <div class="support-card">
           <div class="support-copy">
-            <span class="section-index">04</span>
+            <span class="section-index">05</span>
             <h2 data-i18n="paymentGateway">راه‌های حمایت مالی</h2>
             <p data-i18n="supportText">
               اگر میراوا برای شما مفید بوده، می‌توانید در نگهداری و توسعه آن حمایت
@@ -660,11 +765,11 @@
         </div>
       </section>
 
-      <!-- 05. Contributors -->
+      <!-- 06. Contributors -->
       <section class="section reveal">
         <div class="section-header">
           <div>
-            <span class="section-index">05</span>
+            <span class="section-index">06</span>
             <h2 data-i18n="contributors">مشارکت‌کننده‌ها</h2>
           </div>
         </div>
@@ -709,6 +814,7 @@
             <h4 data-i18n="footerColResources">RESOURCES</h4>
             <ul class="footer-links">
               <li><a href="mirror.json" target="_blank" rel="noopener">mirror.json</a></li>
+              <li><a href="#mcp" data-i18n="navMcp">MCP</a></li>
               <li><a href="admin.html" data-i18n="footerAdmin">پنل مدیریت</a></li>
               <li><a href="https://status.miravaorg.ir/status/default" target="_blank" rel="noopener">Uptime Kuma</a></li>
               <li><a href="#support" data-i18n="navDonate">حمایت</a></li>
@@ -874,5 +980,6 @@
     <script src="script.js"></script>
     <script src="checker.js" defer></script>
     <script src="suggestion.js"></script>
+    <script src="mcp.js" defer></script>
   </body>
 </html>

@@ -3328,3 +3328,179 @@ html[lang="en"] .cli-hint-title {
 
 
 
+
+/* ==========================================================================
+   04. MCP Integration
+   ========================================================================== */
+
+.mcp-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-inset);
+}
+
+.mcp-endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  /* LTR like the URL it holds, so the copy button sits at the right edge
+     instead of mirroring onto the URL's start in the RTL page. */
+  direction: ltr;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+
+.mcp-endpoint-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  width: 100%;
+}
+
+.mcp-endpoint-label {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mcp-endpoint code {
+  color: var(--brand-400);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.mcp-url-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.mcp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.mcp-tab {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.mcp-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.mcp-tab.active {
+  color: var(--text-primary);
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+}
+
+.mcp-panel {
+  margin-top: var(--space-5);
+}
+
+.mcp-hint {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+.mcp-code {
+  position: relative;
+  /* The snippet text is LTR, so the container is too — this keeps the
+     copy button (inset-inline-end) on the same side as the 52px padding
+     reserved for it, instead of mirroring in the RTL page. */
+  direction: ltr;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) 52px var(--space-4) var(--space-4);
+}
+
+.mcp-code pre {
+  margin: 0;
+  overflow-x: auto;
+  /* Code is always LTR even though the page template is RTL — without this
+     the JSON indent lands on the wrong side. */
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.mcp-code code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre;
+  direction: ltr;
+  text-align: left;
+  tab-size: 2;
+}
+
+.mcp-copy {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  color: var(--text-tertiary);
+}
+
+.mcp-copy:hover {
+  color: var(--text-primary);
+}
+
+.mcp-copy.copied {
+  color: var(--status-up);
+  border-color: var(--status-up);
+}
+
+@media (max-width: 720px) {
+  .mcp-card {
+    padding: var(--space-5);
+  }
+
+  .mcp-endpoint {
+    padding: var(--space-4);
+  }
+
+  .mcp-code {
+    padding: var(--space-4) var(--space-4) 44px;
+  }
+
+  .mcp-copy {
+    top: auto;
+    bottom: 10px;
+    inset-inline-end: 10px;
+  }
+}
