@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>رادار میراوا</title>
+    <meta
+      name="description"
+      content="مقایسه میرورهای نرم‌افزاری با منبع رسمی: checksum، digest و نسخه."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <nav class="topbar" aria-label="ناوبری">
+      <div class="topbar-inner">
+        <a class="brand-mark" href="index.html" aria-label="Mirava">
+          <span class="logo-badge">
+            <img src="images/logo.svg" alt="" referrerpolicy="no-referrer" />
+          </span>
+          <span>Mirava</span>
+        </a>
+        <div class="site-nav">
+          <a href="index.html" data-radar-i18n="navHome">خانه</a>
+          <a href="index.html#checker" data-radar-i18n="navChecker">بررسی میرور</a>
+          <a href="index.html#mirrors" data-radar-i18n="navMirrors">میرورها</a>
+          <a href="index.html#status" data-radar-i18n="navStatus">وضعیت</a>
+          <a href="radar.html" aria-current="page" data-radar-i18n="navRadar">رادار</a>
+          <a href="about.html" data-radar-i18n="navAbout">درباره</a>
+        </div>
+        <div class="topbar-actions">
+          <button id="langToggle" class="lang-toggle" type="button">EN</button>
+          <a class="topbar-cta" href="index.html#mirrors">
+            <span data-radar-i18n="browse">فهرست میرورها</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="radar-page">
+      <header class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">Radar</span>
+            <h1 data-radar-i18n="title">رادار میرورها</h1>
+            <p class="section-subtitle" data-radar-i18n="lead">
+              همان مورد را از میرور و از منبع رسمی می‌پرسیم و مقدار را مقایسه می‌کنیم.
+              سبز یعنی این بررسی جواب مطابق گرفته است.
+            </p>
+          </div>
+        </div>
+        <p id="radarWhen" class="radar-when"></p>
+        <div id="radarCounts" class="audit-summary"></div>
+      </header>
+
+      <section class="section" id="uptime">
+        <div class="section-header">
+          <div>
+            <span class="section-index">00</span>
+            <h2 data-radar-i18n="uptimeTitle">وضعیت میرورها</h2>
+            <p class="section-subtitle" data-radar-i18n="uptimeLead">
+              سرور میراوا هر ۱۰ دقیقه هر میرور را بررسی و نتیجه را ذخیره می‌کند. هر ستون یک بررسی است؛ ۱۰ بررسی آخر نمایش داده می‌شود.
+            </p>
+          </div>
+        </div>
+        <div class="radar-tools">
+          <input id="uptimeSearch" type="search" autocomplete="off" />
+        </div>
+        <div id="uptimeBanner" class="uptime-banner" role="status"></div>
+        <div id="uptimeList" class="uptime-list"></div>
+      </section>
+
+      <section class="section" id="providers">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01</span>
+            <h2 data-radar-i18n="providersTitle">ارائه‌دهنده‌ها</h2>
+            <p class="section-subtitle" data-radar-i18n="providersLead">
+              هر مخزن سالم یک امتیاز دارد، ضرب در سهم پاسخ‌های مطابق ۳۰ روز اخیر.
+              میراوا به هیچ دامنه‌ای وزن اضافه نمی‌دهد.
+            </p>
+          </div>
+        </div>
+        <div class="radar-table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th data-radar-i18n="colRank">رتبه</th>
+                <th data-radar-i18n="colProvider">دامنه</th>
+                <th data-radar-i18n="colScore">امتیاز</th>
+                <th data-radar-i18n="colHealthy">سالم</th>
+                <th data-radar-i18n="colRepos">مخزن</th>
+                <th data-radar-i18n="colMismatch">ناهمخوان</th>
+              </tr>
+            </thead>
+            <tbody id="providerBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="groups">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02</span>
+            <h2 data-radar-i18n="groupsTitle">اکوسیستم‌ها</h2>
+          </div>
+        </div>
+        <div class="radar-tools">
+          <input id="radarSearch" type="search" autocomplete="off" />
+          <div class="radar-mode-tabs" role="group">
+            <button type="button" class="radar-mode-tab active" data-sort="score" data-radar-i18n="sortScore">بیشترین امتیاز</button>
+            <button type="button" class="radar-mode-tab" data-sort="name" data-radar-i18n="sortName">نام</button>
+          </div>
+        </div>
+        <p id="radarSearchStatus" class="radar-when" role="status"></p>
+        <div id="radarGroups"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03</span>
+            <h2 data-radar-i18n="methodTitle">این صفحه چه می‌گوید</h2>
+            <p class="section-subtitle" id="radarMethod"></p>
+          </div>
+        </div>
+        <p id="radarUnsupported" class="radar-when"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-bottom">
+          <div class="footer-text">
+            <span data-radar-i18n="footer">رادار میراوا میرورها را اداره نمی‌کند. هر میرور با همان بررسی و همان امتیاز سنجیده می‌شود.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="radar.js"></script>
+  </body>
+</html>

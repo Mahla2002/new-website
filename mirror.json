@@ -14,9 +14,9 @@
       "packages": ["Composer/Packagist", "PyPI", "npm", "Node.js"],
       "sourceType": "mirror-ir",
       "packageUrls": [
-        {"name": "PyPI", "url": "https://pypi.runflare.com"},
-        {"name": "npm", "url": "https://npm.runflare.com"},
-        {"name": "Composer", "url": "https://packagist.runflare.com"},
+        {"name": "PyPI", "url": "https://mirror-pypi.runflare.com"},
+        {"name": "npm", "url": "https://mirror-npm.runflare.com"},
+        {"name": "Composer", "url": "https://mirror-composer.runflare.com"},
         {"name": "Node.js", "url": "https://nodejs.runflare.com"}
       ]
     },
@@ -29,7 +29,7 @@
       "packageUrls": [
         {"name": "Ubuntu", "url": "https://repo.iut.ac.ir/ubuntu/"},
         {"name": "Debian", "url": "https://repo.iut.ac.ir/debian/"},
-        {"name": "Arch Linux", "url": "https://repo.iut.ac.ir/archlinux/"},
+        {"name": "Arch Linux", "url": "https://repo.iut.ac.ir/repo/archlinux/"},
         {"name": "Alpine", "url": "https://repo.iut.ac.ir/alpine/"},
         {"name": "Fedora", "url": "https://repo.iut.ac.ir/fedora/"}
       ]
@@ -69,9 +69,9 @@
       "packages": ["Linux distributions", "programming packages", "Docker images Registry"],
       "sourceType": "mirror-ir",
       "packageUrls": [
-        {"name": "Docker", "url": "https://docker.liara.ir"},
-        {"name": "pip", "url": "https://pip.liara.ir"},
-        {"name": "npm", "url": "https://npm.liara.ir"}
+        {"name": "Docker", "url": "https://docker-mirror.liara.ir"},
+        {"name": "pip", "url": "https://package-mirror.liara.ir/repository/pypi"},
+        {"name": "npm", "url": "https://package-mirror.liara.ir/repository/npm"}
       ]
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "name": "Pishgaman Ubuntu",
-      "url": "https://ubuntu.pishgaman.net",
+      "url": "https://ubuntu.pishgaman.net/ubuntu",
       "description": "Ubuntu mirror",
       "packages": ["Ubuntu"],
       "sourceType": "mirror-ir"
@@ -112,14 +112,14 @@
         {"name": "Ubuntu", "url": "https://mirrors.pardisco.co/ubuntu/"},
         {"name": "Debian", "url": "https://mirrors.pardisco.co/debian/"},
         {"name": "Alpine", "url": "https://mirrors.pardisco.co/alpine/"},
-        {"name": "PyPI", "url": "https://mirrors.pardisco.co/pypi/"},
+        {"name": "PyPI", "url": "https://mirrors.pardisco.co/pip/"},
         {"name": "npm", "url": "https://mirrors.pardisco.co/npm/"},
-        {"name": "Go", "url": "https://mirrors.pardisco.co/goproxy/"}
+        {"name": "Go", "url": "https://mirrors.pardisco.co/go/"}
       ]
     },
     {
       "name": "Ubuntu Official Iran",
-      "url": "https://ir.archive.ubuntu.com",
+      "url": "https://ir.archive.ubuntu.com/ubuntu",
       "description": "Official Ubuntu mirror",
       "packages": ["Ubuntu"],
       "sourceType": "mirror-ir"
@@ -147,14 +147,14 @@
     },
     {
       "name": "KimiaHost Ubuntu",
-      "url": "https://ubuntu-mirror.kimiahost.com",
+      "url": "http://ubuntu-mirror.kimiahost.com",
       "description": "Ubuntu mirror",
       "packages": ["Ubuntu"],
       "sourceType": "mirror-ir"
     },
     {
       "name": "DigitalVPS Ubuntu",
-      "url": "https://mirror.digitalvps.ir/ubuntu",
+      "url": "https://mirror.digitalvps.ir/mirror/ubuntu-24",
       "description": "Ubuntu mirror",
       "packages": ["Ubuntu"],
       "sourceType": "mirror-ir"
@@ -224,14 +224,12 @@
     },
     {
       "name": "Shatel",
-      "url": "https://mirror.shatel.ir",
-      "description": "Ubuntu mirror",
-      "packages": ["Ubuntu", "Debian", "Kali"],
+      "url": "https://mirror.shatel.ir/debian",
+      "description": "Debian mirror",
+      "packages": ["Debian"],
       "sourceType": "mirror-ir",
       "packageUrls": [
-        {"name": "Ubuntu", "url": "https://mirror.shatel.ir/ubuntu/"},
-        {"name": "Debian", "url": "https://mirror.shatel.ir/debian/"},
-        {"name": "Kali", "url": "https://mirror.shatel.ir/kali/"}
+        {"name": "Debian", "url": "https://mirror.shatel.ir/debian/"}
       ]
     },
     {
@@ -321,9 +319,9 @@
         {"name": "Ubuntu", "url": "https://mirrors.pardisco.co/ubuntu/"},
         {"name": "Debian", "url": "https://mirrors.pardisco.co/debian/"},
         {"name": "Alpine", "url": "https://mirrors.pardisco.co/alpine/"},
-        {"name": "PyPI", "url": "https://mirrors.pardisco.co/pypi/"},
+        {"name": "PyPI", "url": "https://mirrors.pardisco.co/pip/"},
         {"name": "npm", "url": "https://mirrors.pardisco.co/npm/"},
-        {"name": "Go", "url": "https://mirrors.pardisco.co/goproxy/"}
+        {"name": "Go", "url": "https://mirrors.pardisco.co/go/"}
       ]
     },
     {

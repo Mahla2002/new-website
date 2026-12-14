@@ -76,13 +76,42 @@ function copyUrl(url) {
   navigator.clipboard.writeText(url).then(showToast).catch(showToast);
 }
 
-function checkMirror(url, timeout = 4500) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(false), timeout);
-    fetch(url, { mode: "no-cors", cache: "no-store" })
-      .then(() => { clearTimeout(timer); resolve(true); })
-      .catch(() => { clearTimeout(timer); resolve(false); });
+function canonURL(raw) {
+  try {
+    const u = new URL(String(raw || "").trim());
+    if (u.protocol !== "http:" && u.protocol !== "https:") return String(raw || "").trim();
+    const path = u.pathname.replace(/\/+$/, "");
+    return `${u.protocol}//${u.host.toLowerCase()}${path}`;
+  } catch {
+    return String(raw || "").trim();
+  }
+}
+
+async function statusesFromAPI(urls) {
+  const statuses = {};
+  urls.forEach((url) => {
+    statuses[url] = "checking";
   });
+  try {
+    const response = await fetch("/api/v1/availability", { cache: "no-store" });
+    if (!response.ok) return statuses;
+    const data = await response.json();
+    const latest = new Map();
+    for (const check of data.checks || []) {
+      const key = canonURL(check.url);
+      const prev = latest.get(key);
+      if (!prev || new Date(check.checked_at) >= new Date(prev.checked_at)) {
+        latest.set(key, check);
+      }
+    }
+    for (const url of urls) {
+      const check = latest.get(canonURL(url));
+      if (check) statuses[url] = check.ok ? "up" : "down";
+    }
+  } catch {
+    /* the page keeps the last known labels */
+  }
+  return statuses;
 }
 
 function statusLabel(s) {
@@ -213,17 +242,7 @@ async function init() {
     mirror.packageUrls.forEach((pkg) => urlsToCheck.push(pkg.url));
   }
 
-  const statuses = {};
-  urlsToCheck.forEach((u) => (statuses[u] = "checking"));
-  renderProvider(mirror, statuses);
-
-  const results = await Promise.all(
-    urlsToCheck.map(async (u) => ({ url: u, online: await checkMirror(u) })),
-  );
-  results.forEach(({ url, online }) => {
-    statuses[url] = online ? "up" : "down";
-  });
-  renderProvider(mirror, statuses);
+  renderProvider(mirror, await statusesFromAPI(urlsToCheck));
 }
 
 document.getElementById("langToggle").addEventListener("click", () => {

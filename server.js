@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,6 +76,238 @@ async function handleCheck(req, res) {
 app.get("/api/v1/check", handleCheck);
 app.post("/api/v1/check", handleCheck);
 
+app.get("/api/v1/availability", async (_req, res) => {
+  try {
+    const upstream = await fetch(`${RADAR_URL}/api/v1/availability`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(10000),
+    });
+    const body = Buffer.from(await upstream.arrayBuffer());
+    res.status(upstream.status);
+    const type = upstream.headers.get("content-type");
+    if (type) res.setHeader("Content-Type", type);
+    res.setHeader("Cache-Control", "no-store");
+    res.send(body);
+  } catch {
+    res.status(502).json({
+      error: {
+        code: "radar_unavailable",
+        message: "The mirror radar is not running.",
+      },
+    });
+  }
+});
+
+const RADAR_URL = (process.env.RADAR_URL || "http://127.0.0.1:8080").replace(
+  /\/$/,
+  "",
+);
+
+app.use("/api/radar", async (req, res) => {
+  const incoming = req.url || "/";
+  const pathOnly = incoming.split("?")[0];
+  const upstreamPath =
+    pathOnly === "/recheck" ? `/api/recheck${incoming.slice("/recheck".length)}` : incoming;
+  const headers = { Accept: "application/json" };
+  const forwarded = req.headers["x-forwarded-for"];
+  const peer = req.socket?.remoteAddress || "";
+  headers["X-Forwarded-For"] = forwarded ? `${forwarded}, ${peer}` : peer;
+  const init = { method: req.method, headers };
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(req.body ?? {});
+  }
+  try {
+    const upstream = await fetch(`${RADAR_URL}${upstreamPath}`, init);
+    const body = Buffer.from(await upstream.arrayBuffer());
+    res.status(upstream.status);
+    const type = upstream.headers.get("content-type");
+    if (type) res.setHeader("Content-Type", type);
+    res.setHeader(
+      "Cache-Control",
+      upstream.headers.get("cache-control") || "no-store",
+    );
+    res.send(body);
+  } catch {
+    res.status(502).json({
+      error: {
+        code: "radar_unavailable",
+        message: "The mirror radar is not running.",
+      },
+    });
+  }
+});
+
+function mirrorsAPI() {
+  if (process.env.MIRAVA_MIRRORS_URL) {
+    return process.env.MIRAVA_MIRRORS_URL.replace(/\/$/, "");
+  }
+  return `${RADAR_URL}/api/v1/mirrors`;
+}
+
+app.get("/mirror.json", async (req, res, next) => {
+  const upstream = mirrorsAPI();
+  if (!upstream) {
+    next();
+    return;
+  }
+  try {
+    const response = await fetch(upstream, { signal: AbortSignal.timeout(4000) });
+    if (!response.ok) {
+      throw new Error(String(response.status));
+    }
+    const body = Buffer.from(await response.arrayBuffer());
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    res.send(body);
+  } catch {
+    next();
+  }
+});
+
+const ADMIN_PASSWORD = process.env.MIRROR_ADMIN_PASSWORD || "";
+const ADMIN_TOKEN = process.env.MIRROR_ADMIN_TOKEN || ADMIN_PASSWORD;
+const SESSION_MS = 12 * 60 * 60 * 1000;
+const sessions = new Map();
+
+function passwordMatches(given) {
+  if (!ADMIN_PASSWORD || typeof given !== "string") return false;
+  const a = crypto.createHash("sha256").update(given, "utf8").digest();
+  const b = crypto.createHash("sha256").update(ADMIN_PASSWORD, "utf8").digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function readCookie(req, name) {
+  const raw = req.headers.cookie || "";
+  for (const part of raw.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq === -1) continue;
+    const key = part.slice(0, eq).trim();
+    if (key !== name) continue;
+    return decodeURIComponent(part.slice(eq + 1).trim());
+  }
+  return "";
+}
+
+function pruneSessions() {
+  const now = Date.now();
+  for (const [token, exp] of sessions) {
+    if (exp < now) sessions.delete(token);
+  }
+}
+
+function sessionOK(req) {
+  const token = readCookie(req, "mirava_admin");
+  const exp = token && sessions.get(token);
+  if (!exp || exp < Date.now()) {
+    if (token) sessions.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function setSessionCookie(res, token, maxAge) {
+  const parts = [
+    `mirava_admin=${encodeURIComponent(token)}`,
+    "HttpOnly",
+    "SameSite=Lax",
+    "Path=/",
+    `Max-Age=${maxAge}`,
+  ];
+  res.setHeader("Set-Cookie", parts.join("; "));
+}
+
+function requireAdmin(req, res, next) {
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({
+      error: {
+        code: "admin_disabled",
+        message: "Set MIRROR_ADMIN_PASSWORD to open the mirror manager.",
+      },
+    });
+  }
+  if (!sessionOK(req)) {
+    return res.status(401).json({
+      error: { code: "unauthorized", message: "Sign in again." },
+    });
+  }
+  return next();
+}
+
+app.get("/api/admin/session", (req, res) => {
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({
+      ok: false,
+      error: {
+        code: "admin_disabled",
+        message: "Set MIRROR_ADMIN_PASSWORD to open the mirror manager.",
+      },
+    });
+  }
+  return res.json({ ok: sessionOK(req) });
+});
+
+app.post("/api/admin/login", (req, res) => {
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({
+      error: {
+        code: "admin_disabled",
+        message: "Set MIRROR_ADMIN_PASSWORD to open the mirror manager.",
+      },
+    });
+  }
+  const password = req.body && req.body.password;
+  if (!passwordMatches(password)) {
+    return res.status(401).json({
+      error: { code: "unauthorized", message: "Wrong password." },
+    });
+  }
+  pruneSessions();
+  const token = crypto.randomBytes(32).toString("hex");
+  sessions.set(token, Date.now() + SESSION_MS);
+  setSessionCookie(res, token, SESSION_MS / 1000);
+  return res.json({ ok: true });
+});
+
+app.post("/api/admin/logout", (req, res) => {
+  const token = readCookie(req, "mirava_admin");
+  if (token) sessions.delete(token);
+  setSessionCookie(res, "", 0);
+  return res.json({ ok: true });
+});
+
+async function proxyMirrors(req, res) {
+  const id = req.params.id ? `/${encodeURIComponent(req.params.id)}` : "";
+  const headers = { Accept: "application/json" };
+  const init = { method: req.method, headers, signal: AbortSignal.timeout(8000) };
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    headers["Content-Type"] = "application/json";
+    headers.Authorization = `Bearer ${ADMIN_TOKEN}`;
+    init.body = JSON.stringify(req.body ?? {});
+  }
+  try {
+    const upstream = await fetch(`${mirrorsAPI()}${id}`, init);
+    const body = Buffer.from(await upstream.arrayBuffer());
+    res.status(upstream.status);
+    const type = upstream.headers.get("content-type");
+    if (type) res.setHeader("Content-Type", type);
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(body);
+  } catch {
+    return res.status(502).json({
+      error: {
+        code: "mirrors_unavailable",
+        message: "The mirror API is not reachable.",
+      },
+    });
+  }
+}
+
+app.get("/api/admin/mirrors", requireAdmin, proxyMirrors);
+app.post("/api/admin/mirrors", requireAdmin, proxyMirrors);
+app.put("/api/admin/mirrors/:id", requireAdmin, proxyMirrors);
+app.delete("/api/admin/mirrors/:id", requireAdmin, proxyMirrors);
+
 app.use("/.well-known", express.static(path.join(__dirname, ".well-known")));
 app.use(express.static(__dirname));
 
@@ -84,4 +317,7 @@ app.get("/", (_req, res) => {
 
 app.listen(PORT, HOST, () => {
   console.log(`Mirava server listening on http://${HOST}:${PORT}`);
+  if (!ADMIN_PASSWORD) {
+    console.log("mirror manager disabled (MIRROR_ADMIN_PASSWORD is empty)");
+  }
 });

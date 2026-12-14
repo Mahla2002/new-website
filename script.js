@@ -14,6 +14,7 @@ const translations = {
     navChecker: "بررسی میرور",
     navMirrors: "میرورها",
     navStatus: "وضعیت",
+    navRadar: "رادار",
     navAbout: "درباره",
     navDonate: "حمایت",
     heroEyebrow: "پایش زنده مخازن نرم‌افزاری ایران",
@@ -32,16 +33,16 @@ const translations = {
       "طراحی‌شده برای توسعه‌دهندگان و تیم‌های زیرساخت جهت یافتن سریع‌ترین مسیر پایدار به مخازن بسته.",
     bento1Title: "پایش دوگانه سمت مرورگر و سرور",
     bento1Desc:
-      "وضعیت هر میرور و زیرمخزن هر ۱۵ ثانیه مستقیم از شبکه شما بررسی می‌شود و هم‌زمان در کنار داده‌های سمت سرور Uptime Kuma قرار می‌گیرد تا اختلاف ISPها فوراً مشخص شود.",
+      "وضعیت هر میرور و زیرمخزن هر ۱۵ ثانیه مستقیم از شبکه شما بررسی می‌شود. رادار جداگانه همان بسته‌های ثابت را با منبع رسمی مقایسه می‌کند.",
     bento1Meta1: "بازه بررسی ۱۵ ثانیه‌ای",
     bento1Meta2: "تایید وضعیت تک‌به‌تک پکیج‌ها",
     bento2Title: "پوشش کامل اکوسیستم‌های توسعه",
     bento2Desc:
       "دسته‌بندی دقیق مخازن سیستم‌عامل‌های لینوکس، رجیستری‌های کانتینر Docker و اکوسیستم‌هایی مانند PyPI، npm، Maven و Composer.",
-    bento3Title: "ماتریس ۲۴ ساعته اتصال",
+    bento3Title: "تاریخچه بررسی سرور",
     bento3Desc:
-      "ثبت ساعتی پایداری میرورهای شاخص در مرورگر با نمایش درصد دسترس‌پذیری و جزئیات وضعیت هر پکیج.",
-    bento3Meta1: "پنجره ۲۴ ساعته",
+      "رادار در پس‌زمینه هر میرور را بررسی می‌کند و نتیجه هر درخواست را در پایگاه داده ذخیره می‌کند. این صفحه همان رکوردها را نشان می‌دهد.",
+    bento3Meta1: "یک مربع برای هر بررسی",
     bento3Meta2: "ذخیره‌سازی محلی بدون ردیابی",
     bento4Title: "متن‌باز و جامعه‌محور",
     bento4Desc:
@@ -78,7 +79,7 @@ const translations = {
     mirrors: "فهرست میرورها",
     copied: "لینک کپی شد.",
     chartsEyebrow: "وضعیت اتصال",
-    chartsTitle: "نمودار ۲۴ ساعته اتصال میرورها",
+    chartsTitle: "نمودار ۴ ساعت اخیر اتصال میرورها",
     paymentGateway: "راه‌های حمایت مالی",
     supportText:
       "اگر میراوا برای شما مفید بوده، می‌توانید در نگهداری و توسعه آن حمایت کنید.",
@@ -92,6 +93,7 @@ const translations = {
     footerColNav: "مسیرها",
     footerColResources: "منابع",
     footerAdmin: "پنل مدیریت",
+    footerManage: "مدیریت میرورها",
     footerText: "© Mirava • متن‌باز • آزادی از مسیر دسترسی • قدرت گرفته شده از",
     searchPlaceholder: "جست‌وجوی میرور...",
     checking: "در حال بررسی",
@@ -103,12 +105,12 @@ const translations = {
     availability: "درصد دسترسی",
     active: "فعال",
     failed: "قطع",
-    last24Hours: "۲۴ ساعت گذشته",
+    last24Hours: "۴ ساعت گذشته",
     uptimeWindow: "پنجره اتصال",
     hourlyOnline: "وصل",
     hourlyOffline: "قطع",
-    noHistory: "داده‌های تاریخچه از همین مرورگر جمع‌آوری می‌شود.",
-    currentHour: "ساعت جاری",
+    noHistory: "بررسی‌ها را رادار در پایگاه داده ذخیره می‌کند.",
+    currentHour: "بازه جاری",
     featuredMirrors: "میرورهای شاخص",
     chartDataScope: "داده نمودار",
     packagesLabel: "پکیج‌ها",
@@ -119,8 +121,8 @@ const translations = {
     chartIntro:
       "نمودار بر اساس وضعیت اتصال همین میرورهای شاخص ساخته می‌شود، نه همه لیست.",
     gridEyebrow: "وضعیت اتصال",
-    gridTitle: "وضعیت ۲۴ ساعته میرورها",
-    gridSubtitle: "هر خانه یک ساعت است — نگه‌دارید تا تاریخ و جزئیات ببینید",
+    gridTitle: "ده بررسی آخر هر میرور",
+    gridSubtitle: "هر مربع یک بررسی ذخیره‌شده است",
     noData: "بدون داده",
     pkgStatus: "وضعیت پکیج‌ها",
     liveStatus: "وضعیت زنده",
@@ -130,8 +132,15 @@ const translations = {
     sourceMirrorIntl: "میرور بین‌المللی",
     copyUrl: "کپی آدرس",
     viewDetails: "مشاهده جزئیات",
-    radarTitle: "رادار زنده و ماتریس اتصال",
-    radarSubtitle: "پایش مستمر توسط Uptime Kuma و ماتریس ۲۴ ساعته مرورگر",
+    radarTitle: "رادار میرورها",
+    radarSubtitle: "هر مربع یک بررسی از همان میرور است. ده بررسی آخر نشان داده می‌شود.",
+    auditEmpty: "هنوز اندازه‌گیری‌ای ثبت نشده.",
+    auditOk: "مطابق",
+    auditMismatch: "ناهمخوان",
+    auditStale: "عقب‌مانده",
+    auditMissing: "ندارد",
+    auditUnreachable: "بی‌پاسخ",
+    auditMirrors: "میرور",
     viewMatrix: "ماتریس ۲۴ ساعته",
     viewKuma: "رادار Uptime Kuma",
     openFullRadar: "مشاهده رادار کامل",
@@ -154,6 +163,7 @@ const translations = {
     navChecker: "Inspector",
     navMirrors: "Mirrors",
     navStatus: "Status",
+    navRadar: "Radar",
     navAbout: "About",
     navDonate: "Support",
     heroEyebrow: "LIVE PACKAGE INFRASTRUCTURE INDEX",
@@ -172,16 +182,16 @@ const translations = {
       "Engineered for developers and infrastructure teams to locate the fastest reachable package route.",
     bento1Title: "Dual-Layer Browser & Server Probing",
     bento1Desc:
-      "Reachability for every mirror and package endpoint is verified directly from your network every 15s alongside server-side Uptime Kuma telemetry.",
+      "Reachability for every mirror and package endpoint is verified directly from your network every 15s. The radar separately compares pinned packages with the official source.",
     bento1Meta1: "15s client-side probe",
     bento1Meta2: "Per-package endpoint verification",
     bento2Title: "Multi-Ecosystem Registry Index",
     bento2Desc:
       "Structured coverage across Linux OS repositories, Docker container registries, and language managers including PyPI, npm, Maven, and Composer.",
-    bento3Title: "24-Hour Connectivity Matrix",
+    bento3Title: "Server probe history",
     bento3Desc:
-      "Hourly availability snapshots stored locally in your browser with tabular uptime metrics and expandable per-package health.",
-    bento3Meta1: "24h sliding window",
+      "The radar probes each mirror in the background and stores every result. This page reads those records.",
+    bento3Meta1: "One square per probe",
     bento3Meta2: "Zero-tracking local persistence",
     bento4Title: "Open & Community-Governed",
     bento4Desc:
@@ -218,7 +228,7 @@ const translations = {
     mirrors: "Mirror Directory",
     copied: "Link copied.",
     chartsEyebrow: "Connectivity",
-    chartsTitle: "24-hour Mirror Connectivity",
+    chartsTitle: "4-hour mirror connectivity",
     paymentGateway: "Donation Options",
     supportText:
       "If Mirava has been useful to you, you can support its maintenance and development.",
@@ -232,6 +242,7 @@ const translations = {
     footerColNav: "DIRECTORY",
     footerColResources: "RESOURCES",
     footerAdmin: "Admin Console",
+    footerManage: "Manage mirrors",
     footerText: "© Mirava • Open Source • Freedom Through Access • Powered by",
     searchPlaceholder: "Search mirrors...",
     checking: "Checking",
@@ -243,12 +254,12 @@ const translations = {
     availability: "availability",
     active: "active",
     failed: "failed",
-    last24Hours: "Last 24 hours",
+    last24Hours: "Last 4 hours",
     uptimeWindow: "Connectivity window",
     hourlyOnline: "online",
     hourlyOffline: "offline",
-    noHistory: "History is collected locally in this browser.",
-    currentHour: "Current hour",
+    noHistory: "The radar stores each probe in the database.",
+    currentHour: "Current slot",
     featuredMirrors: "Featured mirrors",
     chartDataScope: "Chart data",
     packagesLabel: "Packages",
@@ -259,8 +270,8 @@ const translations = {
     chartIntro:
       "The chart is based on these featured mirrors, not the entire directory.",
     gridEyebrow: "Connectivity",
-    gridTitle: "24-Hour Mirror Status",
-    gridSubtitle: "Each cell is one hour — hover to see date and details",
+    gridTitle: "Latest ten checks",
+    gridSubtitle: "Each square is one stored check",
     noData: "No data",
     pkgStatus: "Package status",
     liveStatus: "Live status",
@@ -270,8 +281,15 @@ const translations = {
     sourceMirrorIntl: "Intl Mirror",
     copyUrl: "Copy URL",
     viewDetails: "View details",
-    radarTitle: "Live Telemetry & Status Matrix",
-    radarSubtitle: "Continuous Uptime Kuma probing paired with 24-hour browser telemetry",
+    radarTitle: "Mirror radar",
+    radarSubtitle: "Each square is one stored check of that mirror. The latest ten are shown.",
+    auditEmpty: "No measurements yet.",
+    auditOk: "Match",
+    auditMismatch: "Mismatch",
+    auditStale: "Stale",
+    auditMissing: "Missing",
+    auditUnreachable: "No answer",
+    auditMirrors: "Mirrors",
     viewMatrix: "24h Matrix",
     viewKuma: "Uptime Kuma Radar",
     openFullRadar: "Open full radar",
@@ -290,7 +308,10 @@ const translations = {
   },
 };
 
-const historyStorageKey = "mirava-24h-connectivity-v1";
+const historyStorageKey = "mirava-10m-connectivity-v1";
+const AVAILABILITY_MS = 10 * 60 * 1000;
+const AVAILABILITY_CELLS = 24;
+const AVAILABILITY_KEEP = (24 * 60 * 60 * 1000) / AVAILABILITY_MS;
 const featuredMirrorMatchers = [
   "arvancloud.ir/dev/linux-repository",
   "liara.ir/mirrors",
@@ -304,6 +325,7 @@ const featuredMirrorMatchers = [
 let currentLang = localStorage.getItem("mirava-lang") || "fa";
 let allMirrors = [];
 let histories = {};
+let availabilityByURL = {};
 let hourlyHistory = loadHourlyHistory();
 let checkInProgress = false;
 let lastCheckedAt = null;
@@ -407,10 +429,78 @@ function mirrorMatchesCategory(mirror, category) {
   );
 }
 
+function canonURL(raw) {
+  try {
+    const u = new URL(String(raw || "").trim());
+    if (u.protocol !== "http:" && u.protocol !== "https:") return String(raw || "").trim();
+    const path = u.pathname.replace(/\/+$/, "");
+    return `${u.protocol}//${u.host.toLowerCase()}${path}`;
+  } catch {
+    return String(raw || "").trim();
+  }
+}
+
+function checksForURL(url) {
+  return availabilityByURL[canonURL(url)] || [];
+}
+
+function slotClock(iso) {
+  const date = new Date(iso);
+  const hh = String(date.getHours()).padStart(2, "0");
+  const mm = String(date.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function availabilityTimelines() {
+  const rows = [];
+  for (const [url, checks] of Object.entries(availabilityByURL)) {
+    const series = [...checks]
+      .sort((a, b) => new Date(a.checked_at) - new Date(b.checked_at) || (a.id || 0) - (b.id || 0))
+      .slice(-10);
+    if (!series.length) continue;
+    const latest = series[series.length - 1];
+    rows.push({
+      url,
+      name: latest.name || url,
+      group: latest.group || "",
+      series,
+      currentStatus: latest.ok ? "up" : "down",
+    });
+  }
+  rows.sort(
+    (a, b) => a.name.localeCompare(b.name) || a.group.localeCompare(b.group) || a.url.localeCompare(b.url),
+  );
+  return rows;
+}
+
+function mirrorSeries(mirror) {
+  const urls = [mirror.url];
+  (mirror.packageUrls || []).forEach((pkg) => urls.push(pkg.url));
+  const seen = new Set();
+  const items = [];
+  for (const url of urls) {
+    for (const check of checksForURL(url)) {
+      if (seen.has(check.id)) continue;
+      seen.add(check.id);
+      items.push(check);
+    }
+  }
+  items.sort(
+    (a, b) => new Date(a.checked_at) - new Date(b.checked_at) || (a.id || 0) - (b.id || 0),
+  );
+  return items.slice(-10);
+}
+
+function statusForMirror(mirror) {
+  const series = mirrorSeries(mirror);
+  if (!series.length) return "checking";
+  return series[series.length - 1].ok ? "up" : "down";
+}
+
 function getStatus(url) {
-  const history = histories[url] || [];
-  if (!history.length) return "checking";
-  return history[history.length - 1] ? "up" : "down";
+  const checks = checksForURL(url);
+  if (!checks.length) return "checking";
+  return checks[checks.length - 1].ok ? "up" : "down";
 }
 
 function statusLabel(status) {
@@ -440,7 +530,7 @@ function getFilteredMirrors() {
       status === "all" ||
       (status === "iranian" && sourceType === "mirror-ir") ||
       (status === "international" && sourceType === "mirror-intl") ||
-      getStatus(mirror.url) === status;
+      statusForMirror(mirror) === status;
     const categoryMatches = mirrorMatchesCategory(mirror, activeCategory);
     const packageMatches = mirrorHasPackage(mirror, packageName);
     const queryMatches =
@@ -481,8 +571,8 @@ function updateSummaryMetrics(filteredMirrors) {
 
   const heroOnline = document.getElementById("heroOnlineCount");
   if (heroOnline) {
-    const upCount = allMirrors.filter((m) => getStatus(m.url) === "up").length;
-    const anyChecked = allMirrors.some((m) => getStatus(m.url) !== "checking");
+    const upCount = allMirrors.filter((m) => statusForMirror(m) === "up").length;
+    const anyChecked = allMirrors.some((m) => statusForMirror(m) !== "checking");
     heroOnline.textContent = anyChecked ? String(upCount) : "—";
   }
 }
@@ -498,7 +588,7 @@ function renderCards() {
   }
 
   mirrors.forEach((mirror) => {
-    const status = getStatus(mirror.url);
+    const status = statusForMirror(mirror);
     const sourceType = resolvedSourceType(mirror);
     const card = document.createElement("article");
     card.className = `mirror-card mirror-card-${status}`;
@@ -623,9 +713,18 @@ function getFeaturedMirrors() {
 }
 
 function hourKey(date = new Date()) {
-  const rounded = new Date(date);
-  rounded.setMinutes(0, 0, 0);
-  return rounded.toISOString();
+  const time = date.getTime();
+  return new Date(time - (time % AVAILABILITY_MS)).toISOString();
+}
+
+function availabilitySamples(url, limit) {
+  const samples = [];
+  for (const bucket of hourlyHistory) {
+    if (bucket.mirrors && typeof bucket.mirrors[url] === "boolean") {
+      samples.push(bucket.mirrors[url]);
+    }
+  }
+  return samples.slice(-limit);
 }
 
 function formatHourLabel(isoKey) {
@@ -672,18 +771,17 @@ function loadHourlyHistory() {
 function saveHourlyHistory() {
   localStorage.setItem(
     historyStorageKey,
-    JSON.stringify(hourlyHistory.slice(-24)),
+    JSON.stringify(hourlyHistory.slice(-AVAILABILITY_KEEP)),
   );
 }
 
 function getHourlyBuckets() {
-  const now = new Date();
+  const now = Date.now();
+  const end = now - (now % AVAILABILITY_MS);
   const buckets = [];
 
-  for (let index = 23; index >= 0; index -= 1) {
-    const date = new Date(now);
-    date.setHours(now.getHours() - index, 0, 0, 0);
-    const key = date.toISOString();
+  for (let index = AVAILABILITY_CELLS - 1; index >= 0; index -= 1) {
+    const key = new Date(end - index * AVAILABILITY_MS).toISOString();
     const stored = hourlyHistory.find((bucket) => bucket.hour === key);
     buckets.push(
       stored || { hour: key, up: 0, down: 0, samples: 0, mirrors: {} },
@@ -703,21 +801,19 @@ function recordHourlySnapshot(results) {
   const existing = hourlyHistory.find((bucket) => bucket.hour === key);
 
   if (existing) {
-    existing.up += up;
-    existing.down += down;
-    existing.samples += 1;
-    existing.mirrors = { ...(existing.mirrors || {}), ...mirrors };
+    existing.up = up;
+    existing.down = down;
+    existing.samples = 1;
+    existing.mirrors = mirrors;
   } else {
     hourlyHistory.push({ hour: key, up, down, samples: 1, mirrors });
   }
 
+  const keepFrom = Date.now() - AVAILABILITY_KEEP * AVAILABILITY_MS;
   hourlyHistory = hourlyHistory
-    .filter(
-      (bucket) =>
-        new Date(bucket.hour).getTime() >= Date.now() - 23 * 60 * 60 * 1000,
-    )
+    .filter((bucket) => new Date(bucket.hour).getTime() >= keepFrom)
     .sort((a, b) => new Date(a.hour) - new Date(b.hour))
-    .slice(-24);
+    .slice(-AVAILABILITY_KEEP);
 
   saveHourlyHistory();
 }
@@ -748,8 +844,8 @@ function renderAccessibilityChart() {
 
   const rows = featuredMirrors.map((mirror) => {
     const uptime = getMirrorUptime(mirror.url);
-    const status = getStatus(mirror.url);
-    const recent = (histories[mirror.url] || []).slice(-12);
+    const status = statusForMirror(mirror);
+    const recent = availabilitySamples(mirror.url, 12);
 
     const barColor =
       uptime === null
@@ -832,11 +928,12 @@ function renderCharts() {
     1,
     ...scopedBuckets.map((bucket) => bucket.up + bucket.down),
   );
+  const pointSpan = Math.max(1, scopedBuckets.length - 1);
   const points = scopedBuckets
     .map((bucket, index) => {
       const total = bucket.up + bucket.down;
       const percent = total ? bucket.up / total : 0;
-      const x = 18 + index * (644 / 23);
+      const x = 18 + index * (644 / pointSpan);
       const y = 152 - percent * 122;
       return `${index === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
     })
@@ -885,7 +982,7 @@ function renderCharts() {
                 <div class="hour-slot ${isCurrent ? "current" : ""}" title="${formatHourLabel(bucket.hour)} · ${bucket.up} ${t("hourlyOnline")} / ${bucket.down} ${t("hourlyOffline")}">
                   <span class="down-bar" style="height:${downHeight}%"></span>
                   <span class="up-bar" style="height:${upHeight}%"></span>
-                  <small>${index % 4 === 0 || isCurrent ? formatHourLabel(bucket.hour) : ""}</small>
+                  <small>${new Date(bucket.hour).getMinutes() === 0 || isCurrent ? formatHourLabel(bucket.hour) : ""}</small>
                 </div>
               `;
               })
@@ -908,8 +1005,8 @@ function renderCharts() {
         <div class="featured-table">
           ${featuredMirrors
             .map((mirror) => {
-              const status = getStatus(mirror.url);
-              const recent = (histories[mirror.url] || []).slice(-10);
+              const status = statusForMirror(mirror);
+              const recent = availabilitySamples(mirror.url, 10);
 
               return `
                 <div class="featured-row ${status}">
@@ -950,26 +1047,17 @@ function renderStatusGrid() {
   const container = document.getElementById("statusGrid");
   if (!container) return;
 
-  const buckets = getHourlyBuckets();
-  const featuredMirrors = getFeaturedMirrors();
+  const timelines = availabilityTimelines();
 
-  if (!featuredMirrors.length) {
-    container.innerHTML = `<p class="empty-state">${t("empty")}</p>`;
+  if (!timelines.length) {
+    container.innerHTML = `<p class="empty-state">${t("noHistory")}</p>`;
     return;
   }
 
-  // Pre-compute stats per mirror
-  const mirrorStats = featuredMirrors.map((mirror) => {
-    let upCount = 0, totalCount = 0;
-    const currentStatus = getStatus(mirror.url);
-    buckets.forEach((b) => {
-      if (b.mirrors && typeof b.mirrors[mirror.url] === "boolean") {
-        totalCount++;
-        if (b.mirrors[mirror.url]) upCount++;
-      }
-    });
-    const pct = totalCount ? Math.round((upCount / totalCount) * 100) : null;
-    return { mirror, pct, currentStatus };
+  const mirrorStats = timelines.map((row) => {
+    const upCount = row.series.filter((check) => check.ok).length;
+    const pct = Math.round((upCount / row.series.length) * 100);
+    return { ...row, pct };
   });
 
   const onlineCount  = mirrorStats.filter((s) => s.currentStatus === "up").length;
@@ -988,72 +1076,36 @@ function renderStatusGrid() {
       ? (currentLang === "fa" ? "اختلال جزئی در برخی میرورها" : "Partial degradation detected")
       : (currentLang === "fa" ? "اختلال گسترده شناسایی شد" : "Major outage detected");
 
-  const hourHeaders = buckets
-    .map((bucket, i) => {
-      const isCurrent = i === buckets.length - 1;
-      const label = i % 4 === 0
-        ? formatHourLabel(bucket.hour)
-        : isCurrent ? (currentLang === "fa" ? "الان" : "now") : "";
-      return `<div class="sg-hour-label${isCurrent ? " sg-now" : ""}">${label}</div>`;
-    })
-    .join("");
-
   const rows = mirrorStats
-    .map(({ mirror, pct, currentStatus }) => {
-      const liveKnown  = currentStatus === "up" || currentStatus === "down";
-      const pctClass   = pct === null ? "" : pct >= 80 ? "sg-good" : pct >= 50 ? "sg-mid" : "sg-bad";
-      const pctText    = pct !== null ? `${pct}%` : "—";
-      const isExpanded = expandedMirrors.has(mirror.url);
-      const hasPkgs    = true; // every mirror shows package status
-
-      const cells = buckets
-        .map((bucket, i) => {
-          const isCurrent = i === buckets.length - 1;
-          let state = "nodata", estimated = false;
-          if (bucket.mirrors && typeof bucket.mirrors[mirror.url] === "boolean") {
-            state = bucket.mirrors[mirror.url] ? "up" : "down";
-          } else if (liveKnown) {
-            state = currentStatus;
-            estimated = true;
-          }
-          const statusWord =
-            state === "up" ? t("online") : state === "down" ? t("offline") : t("checking");
-          const tip = escapeAttr(
-            [mirror.name, formatDateTimeLabel(bucket.hour), statusWord + (estimated ? " (live)" : ""), state].join("\x01"),
-          );
-          return `<div class="sg-cell sg-${state}${estimated ? " sg-est" : ""}${isCurrent ? " sg-current" : ""}" data-tip="${tip}"></div>`;
+    .map(({ url, name, group, series, pct, currentStatus }) => {
+      const pctClass = pct >= 80 ? "sg-good" : pct >= 50 ? "sg-mid" : "sg-bad";
+      const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      const cells = series
+        .map((check, i) => {
+          const isCurrent = i === series.length - 1;
+          const state = check.ok ? "up" : "down";
+          const statusWord = state === "up" ? t("online") : t("offline");
+          const when = formatDateTimeLabel(check.checked_at);
+          const tip = escapeAttr([name, when, statusWord, state].join("\x01"));
+          return `<div class="sg-slot">
+            <div class="sg-cell sg-${state}${isCurrent ? " sg-current" : ""}" data-tip="${tip}"></div>
+            <span class="sg-slot-time">${slotClock(check.checked_at)}</span>
+          </div>`;
         })
         .join("");
 
-      const pkgItems = (mirror.packageUrls && mirror.packageUrls.length
-        ? mirror.packageUrls.map((pkg) => {
-            const ps = getStatus(pkg.url);
-            return `<span class="sg-pkg-item sg-pkg-${ps}" title="${pkg.url}"><span class="sg-pkg-dot"></span>${pkg.name}</span>`;
-          })
-        : mirror.packages.map((pkg) =>
-            `<span class="sg-pkg-item sg-pkg-${currentStatus}" title="${mirror.url}"><span class="sg-pkg-dot"></span>${pkg}</span>`,
-          )
-      ).join("");
-
-      const pkgPanel = `
-        <div class="sg-pkg-panel${isExpanded ? "" : " sg-hidden"}">
-          <span class="sg-pkg-label">${currentLang === "fa" ? "پکیج‌ها" : "Packages"}</span>
-          ${pkgItems}
-        </div>`;
-
       return `
-        <div class="sg-row-wrap${isExpanded ? " sg-row-open" : ""}">
-          <div class="sg-row${hasPkgs ? " sg-row-clickable" : ""}" data-url="${escapeAttr(mirror.url)}"${hasPkgs ? ' role="button" tabindex="0"' : ""}>
+        <div class="sg-row-wrap">
+          <div class="sg-row" data-url="${escapeAttr(url)}">
             <div class="sg-label">
-              <span class="sg-name">${mirror.name}</span>
-              <span class="sg-url">${mirror.url.replace(/^https?:\/\//, "").split("/")[0]}</span>
+              <span class="sg-name">${name}${group ? ` · ${group}` : ""}</span>
+              <span class="sg-url">${host}</span>
             </div>
             <div class="sg-live ${currentStatus}"></div>
             <div class="sg-cells">${cells}</div>
-            <div class="sg-pct ${pctClass}">${pctText}</div>
-            ${hasPkgs ? `<div class="sg-chevron${isExpanded ? " open" : ""}">›</div>` : "<div></div>"}
+            <div class="sg-pct ${pctClass}">${pct}%</div>
+            <div></div>
           </div>
-          ${pkgPanel}
         </div>`;
     })
     .join("");
@@ -1082,8 +1134,8 @@ function renderStatusGrid() {
       </div>
       <div class="sg-sum-sep"></div>
       <div class="sg-sum-item">
-        <span class="sg-sum-num">${featuredMirrors.length}</span>
-        <span class="sg-sum-lbl">${currentLang === "fa" ? "میرور شاخص" : "featured"}</span>
+        <span class="sg-sum-num">${timelines.length}</span>
+        <span class="sg-sum-lbl">${currentLang === "fa" ? "میرور" : "mirrors"}</span>
       </div>
     </div>
 
@@ -1091,7 +1143,7 @@ function renderStatusGrid() {
       <div class="sg-head">
         <div class="sg-label-ph"></div>
         <div></div>
-        <div class="sg-hour-labels">${hourHeaders}</div>
+        <div class="sg-hour-labels"></div>
         <div class="sg-pct-head">${t("availability")}</div>
         <div></div>
       </div>
@@ -1101,8 +1153,7 @@ function renderStatusGrid() {
     <div class="sg-legend">
       <span class="sg-legend-item"><i class="sg-dot sg-up"></i>${t("online")}</span>
       <span class="sg-legend-item"><i class="sg-dot sg-down"></i>${t("offline")}</span>
-      <span class="sg-legend-item"><i class="sg-dot sg-up sg-est"></i>${currentLang === "fa" ? "زنده (بدون ثبت)" : "live (est.)"}</span>
-      <span class="sg-legend-pkg">${currentLang === "fa" ? "› کلیک برای وضعیت پکیج" : "› click row for packages"}</span>
+      <span class="sg-legend-pkg">${t("gridSubtitle")}</span>
     </div>
     <div id="sgTooltip" class="sg-tooltip" hidden></div>
   `;
@@ -1162,38 +1213,48 @@ function renderAll() {
 }
 
 function initRadarFallback() {
-  const iframe = document.getElementById("radarFrame");
-  const wrap = document.getElementById("radarIframeWrap");
+  radarFallbackActive = true;
   const fallback = document.getElementById("statusGrid");
-  const matrixBtn = document.getElementById("viewMatrixBtn");
-  const kumaBtn = document.getElementById("viewKumaBtn");
-  if (!fallback) return;
+  if (fallback) fallback.removeAttribute("hidden");
+  renderStatusGrid();
+}
 
-  function setMode(mode) {
-    const showMatrix = mode === "matrix" || !iframe || !wrap;
-    radarFallbackActive = showMatrix;
-    if (showMatrix) {
-      fallback.removeAttribute("hidden");
-      if (wrap) wrap.hidden = true;
-      renderStatusGrid();
-    } else {
-      fallback.setAttribute("hidden", "");
-      wrap.hidden = false;
+async function loadAuditSummary() {
+  const box = document.getElementById("auditSummary");
+  if (!box) return;
+  const empty = `<p class="audit-summary-empty">${t("auditEmpty")}</p>`;
+  try {
+    const response = await fetch("/api/radar/summary.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("radar");
+    const data = await response.json();
+    const counts = data.counts || {};
+    const mirrors = (data.groups || []).reduce(
+      (n, group) => n + (group.mirrors ? group.mirrors.length : 0),
+      0,
+    );
+    const total =
+      (counts.ok || 0) +
+      (counts.mismatch || 0) +
+      (counts.stale || 0) +
+      (counts.missing || 0) +
+      (counts.unreachable || 0) +
+      (counts.error || 0);
+    if (!mirrors && !total) {
+      box.innerHTML = empty;
+      return;
     }
-    if (matrixBtn) {
-      matrixBtn.classList.toggle("active", showMatrix);
-      matrixBtn.setAttribute("aria-selected", String(showMatrix));
-    }
-    if (kumaBtn) {
-      kumaBtn.classList.toggle("active", !showMatrix);
-      kumaBtn.setAttribute("aria-selected", String(!showMatrix));
-    }
+    const pill = (key, n, tone) =>
+      `<span class="audit-pill audit-pill-${tone}"><b>${n}</b> ${t(key)}</span>`;
+    box.innerHTML =
+      pill("auditMirrors", mirrors, "live") +
+      pill("auditOk", counts.ok || 0, "ok") +
+      pill("auditMismatch", counts.mismatch || 0, "bad") +
+      pill("auditStale", counts.stale || 0, "warn") +
+      pill("auditMissing", counts.missing || 0, "miss") +
+      pill("auditUnreachable", counts.unreachable || 0, "down");
+  } catch {
+    box.innerHTML = empty;
   }
-
-  matrixBtn?.addEventListener("click", () => setMode("matrix"));
-  kumaBtn?.addEventListener("click", () => setMode("kuma"));
-
-  setMode("matrix");
 }
 
 function applyLanguage() {
@@ -1219,6 +1280,7 @@ function applyLanguage() {
 
   renderPackageOptions();
   renderAll();
+  loadAuditSummary();
   window.dispatchEvent(
     new CustomEvent("mirava-lang-change", { detail: { lang: currentLang } }),
   );
@@ -1232,53 +1294,40 @@ function debounce(func, wait) {
   };
 }
 
-function checkMirror(url, timeout = 4500) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(false), timeout);
-    fetch(url, { mode: "no-cors", cache: "no-store" })
-      .then(() => {
-        clearTimeout(timer);
-        resolve(true);
-      })
-      .catch(() => {
-        clearTimeout(timer);
-        resolve(false);
-      });
-  });
+function applyAvailability(checks) {
+  const byURL = {};
+  let newest = 0;
+  for (const check of checks || []) {
+    const key = canonURL(check.url);
+    if (!byURL[key]) byURL[key] = [];
+    byURL[key].push(check);
+    const at = new Date(check.checked_at).getTime();
+    if (at > newest) newest = at;
+  }
+  for (const list of Object.values(byURL)) {
+    list.sort(
+      (a, b) => new Date(a.checked_at) - new Date(b.checked_at) || (a.id || 0) - (b.id || 0),
+    );
+  }
+  availabilityByURL = byURL;
+  if (newest) lastCheckedAt = newest;
 }
 
-async function updateConnectivity() {
+async function loadAvailability() {
   if (checkInProgress) return;
   checkInProgress = true;
-
-  const urlsToCheck = [];
-  allMirrors.forEach((mirror) => {
-    urlsToCheck.push(mirror.url);
-    if (mirror.packageUrls) {
-      mirror.packageUrls.forEach((pkg) => urlsToCheck.push(pkg.url));
+  try {
+    const response = await fetch("/api/v1/availability", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      applyAvailability(data.checks);
+      renderAll();
     }
-  });
-  const uniqueUrls = [...new Set(urlsToCheck)];
-
-  const allResults = await Promise.all(
-    uniqueUrls.map(async (url) => ({ url, online: await checkMirror(url) })),
-  );
-
-  allResults.forEach(({ url, online }) => {
-    if (!histories[url]) histories[url] = [];
-    histories[url].push(online);
-    if (histories[url].length > 24) histories[url].shift();
-  });
-
-  const mainResults = allMirrors.map((mirror) => ({
-    url: mirror.url,
-    online: allResults.find((r) => r.url === mirror.url)?.online ?? false,
-  }));
-  recordHourlySnapshot(mainResults);
-
-  checkInProgress = false;
-  lastCheckedAt = Date.now();
-  renderAll();
+  } catch {
+    /* the grid keeps the last server snapshot */
+  } finally {
+    checkInProgress = false;
+  }
 }
 
 async function loadMirrors() {
@@ -1293,21 +1342,11 @@ async function loadMirrors() {
       ...(data.global_mirrors || []),
       ...approvedMirrors,
     ];
-    histories = {};
-    allMirrors.forEach((mirror) => {
-      if (!histories[mirror.url]) histories[mirror.url] = [];
-      if (mirror.packageUrls) {
-        mirror.packageUrls.forEach((pkg) => {
-          if (!histories[pkg.url]) histories[pkg.url] = [];
-        });
-      }
-    });
-
     renderPackageOptions();
     applyLanguage();
     initRadarFallback();
-    updateConnectivity();
-    setInterval(updateConnectivity, 15000);
+    loadAvailability();
+    setInterval(loadAvailability, 15000);
   } catch {
     mirrorContainer.innerHTML = `<p class="empty-state">${t("empty")}</p>`;
   }
@@ -1315,16 +1354,6 @@ async function loadMirrors() {
 
 window.displayMirrors = (mirrors) => {
   allMirrors = mirrors;
-  const newHistories = {};
-  allMirrors.forEach((mirror) => {
-    newHistories[mirror.url] = histories[mirror.url] || [];
-    if (mirror.packageUrls) {
-      mirror.packageUrls.forEach((pkg) => {
-        newHistories[pkg.url] = histories[pkg.url] || [];
-      });
-    }
-  });
-  histories = newHistories;
   renderPackageOptions();
   renderAll();
 };

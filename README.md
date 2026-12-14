@@ -33,7 +33,7 @@ Check [open issues](https://github.com/MiravaOrg/mirava/issues) before starting.
 
 | Area | Difficulty |
 |------|-----------|
-| Add/fix mirrors in `mirror.json` | 🟢 Easy |
+| Add/fix mirrors through `POST /api/v1/mirrors` (seed file is `mirror.json`) | 🟢 Easy |
 | Add `packageUrls` for per-package status | 🟢 Easy |
 | Improve Persian or add translations | 🟢 Easy |
 | CSS / responsiveness / dark-mode | 🟡 Medium |
@@ -82,7 +82,7 @@ Check [open issues](https://github.com/MiravaOrg/mirava/issues) before starting.
 - **CORS** — we detect if a server responds, not whether it serves valid content
 - **No `packageUrls` coverage** — most mirrors lack per-package endpoints
 - **ISP variance** — status is checked from the user's own network
-- **Admin auth** — password is hardcoded in `admin.html`; change it if self-hosting
+- **Mirror manager** — `/manage.html` signs in with `MIRROR_ADMIN_PASSWORD`. The suggestion console in `admin.html` still checks a password in the page.
 - **localStorage only** — uptime history resets on new browser or cleared storage
 
 ---

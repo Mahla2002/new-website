@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage mirrors — Mirava</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .manage {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: var(--space-10) var(--space-6) var(--space-16);
+      }
+
+      .manage-login,
+      .mirror-card,
+      .manage-form {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-inset);
+      }
+
+      .manage-login {
+        max-width: 420px;
+        margin: var(--space-16) auto;
+        padding: var(--space-8);
+      }
+
+      .manage-login h1,
+      .manage-head h1 {
+        font-size: var(--text-2xl);
+        letter-spacing: -0.02em;
+        margin-bottom: var(--space-2);
+      }
+
+      .manage-login p,
+      .manage-note {
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        margin-bottom: var(--space-4);
+      }
+
+      .manage-error {
+        color: var(--status-down);
+        font-size: var(--text-sm);
+        min-height: 1.2em;
+        margin-bottom: var(--space-3);
+      }
+
+      .manage label {
+        display: block;
+        font-size: var(--text-xs);
+        font-weight: var(--weight-semibold);
+        margin-bottom: var(--space-3);
+      }
+
+      .manage input,
+      .manage textarea,
+      .manage select {
+        width: 100%;
+        margin-top: 6px;
+        padding: 8px var(--space-3);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        background: var(--bg-base);
+        color: var(--text-primary);
+        font: inherit;
+      }
+
+      .manage textarea {
+        min-height: 72px;
+        resize: vertical;
+      }
+
+      .manage select[multiple] {
+        min-height: 9.5rem;
+      }
+
+      .manage-head {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin-bottom: var(--space-6);
+      }
+
+      .manage-form,
+      .mirror-card {
+        padding: var(--space-5);
+        margin-bottom: var(--space-4);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+      }
+
+      .form-grid .wide {
+        grid-column: 1 / -1;
+      }
+
+      .endpoint-row {
+        display: grid;
+        grid-template-columns: 11rem 1fr auto;
+        gap: var(--space-2);
+        margin-bottom: var(--space-2);
+      }
+
+      .row-actions,
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+      }
+
+      .mirror-card h2 {
+        font-size: var(--text-lg);
+        margin-bottom: 4px;
+      }
+
+      .mirror-card a,
+      .mirror-card code {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--brand-400);
+        word-break: break-all;
+      }
+
+      .mirror-card p {
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        margin: 6px 0;
+      }
+
+      .region-title {
+        margin: var(--space-8) 0 var(--space-3);
+        font-size: var(--text-sm);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .ghost {
+        height: 34px;
+        padding: 0 var(--space-3);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-default);
+        background: var(--bg-base);
+        color: var(--text-primary);
+        font-size: var(--text-xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      @media (max-width: 700px) {
+        .form-grid,
+        .endpoint-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <nav class="topbar" aria-label="Manage mirrors">
+      <div class="topbar-inner">
+        <a class="brand-mark" href="index.html" aria-label="Mirava">
+          <span class="logo-badge">
+            <img src="images/logo.svg" alt="" referrerpolicy="no-referrer" />
+          </span>
+          <span>Mirava</span>
+        </a>
+        <div class="site-nav">
+          <a href="index.html">Directory</a>
+          <a href="radar.html">Radar</a>
+          <a href="manage.html" aria-current="page">Manage</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="manage">
+      <section id="gate" class="manage-login">
+        <h1>Mirror directory</h1>
+        <p>Sign in with the password from <code>MIRROR_ADMIN_PASSWORD</code>.</p>
+        <p id="gateError" class="manage-error" role="alert"></p>
+        <form id="loginForm">
+          <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-suggestion" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="app" hidden>
+        <div class="manage-head">
+          <div>
+            <span class="section-index">DIRECTORY</span>
+            <h1>Manage mirrors</h1>
+          </div>
+          <button id="logoutBtn" class="ghost" type="button">Sign out</button>
+        </div>
+        <p id="notice" class="manage-error" role="status"></p>
+
+        <form id="createForm" class="manage-form">
+          <h2>Add a mirror</h2>
+          <div class="form-grid">
+            <label>Region
+              <select name="region">
+                <option value="iran">Iran</option>
+                <option value="global">Global</option>
+              </select>
+            </label>
+            <label>Country
+              <input name="country" placeholder="IR" />
+            </label>
+            <label>Name
+              <input name="name" required />
+            </label>
+            <label>URL
+              <input name="url" type="url" required placeholder="https://mirror.example.ir" />
+            </label>
+            <label class="wide">Description
+              <textarea name="description"></textarea>
+            </label>
+            <label class="wide">Packages
+              <select name="packages" multiple size="8"></select>
+            </label>
+          </div>
+          <div class="endpoints"></div>
+          <div class="row-actions">
+            <button class="ghost add-endpoint" type="button">Add package URL</button>
+            <button class="submit-suggestion" type="submit">Save mirror</button>
+          </div>
+        </form>
+
+        <label>Search
+          <input id="filter" placeholder="Name or URL" />
+        </label>
+        <h2 class="region-title">Iran</h2>
+        <div id="iranList"></div>
+        <h2 class="region-title">Global</h2>
+        <div id="globalList"></div>
+      </section>
+    </main>
+
+    <script>
+      const gate = document.getElementById("gate");
+      const app = document.getElementById("app");
+      const gateError = document.getElementById("gateError");
+      const notice = document.getElementById("notice");
+      let directory = { official_iran_mirrors: [], global_mirrors: [] };
+
+      const PACKAGE_OPTIONS = [
+        "Debian",
+        "Ubuntu",
+        "Kali",
+        "Linux Mint",
+        "Alpine",
+        "Arch Linux",
+        "Manjaro",
+        "Fedora",
+        "CentOS",
+        "Rocky Linux",
+        "openSUSE",
+        "Raspbian",
+        "EPEL",
+        "Docker",
+        "npm",
+        "PyPI",
+        "Go",
+        "Cargo",
+        "Composer",
+        "Pacman",
+        "Maven",
+        "Gradle",
+        "NuGet",
+        "Node.js",
+        "PHP",
+        "Yarn",
+      ];
+
+      function packageOptions(selected, blankLabel) {
+        const chosen = new Set((selected || []).filter(Boolean));
+        const names = PACKAGE_OPTIONS.slice();
+        for (const name of chosen) {
+          if (!names.includes(name)) names.push(name);
+        }
+        const blank = blankLabel
+          ? `<option value="">${escapeHtml(blankLabel)}</option>`
+          : "";
+        return (
+          blank +
+          names
+            .map(
+              (name) =>
+                `<option value="${escapeHtml(name)}"${chosen.has(name) ? " selected" : ""}>${escapeHtml(name)}</option>`,
+            )
+            .join("")
+        );
+      }
+
+      document.querySelector('#createForm select[name="packages"]').innerHTML = packageOptions([]);
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      async function api(path, options = {}) {
+        const res = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          ...options,
+        });
+        const text = await res.text();
+        let data = {};
+        if (text) {
+          try {
+            data = JSON.parse(text);
+          } catch {
+            data = { error: { message: text } };
+          }
+        }
+        if (res.status === 401 && path !== "/api/admin/login") {
+          showGate("Sign in again.");
+          throw new Error("Sign in again.");
+        }
+        if (!res.ok) {
+          throw new Error(data.error?.message || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      function showGate(message) {
+        app.hidden = true;
+        gate.hidden = false;
+        gateError.textContent = message || "";
+      }
+
+      function showApp() {
+        gate.hidden = true;
+        app.hidden = false;
+      }
+
+      function endpointRow(name = "", url = "") {
+        const row = document.createElement("div");
+        row.className = "endpoint-row";
+        row.innerHTML = `
+          <select name="pkgName">${packageOptions(name ? [name] : [], "Package")}</select>
+          <input name="pkgUrl" type="url" placeholder="https://mirror.example/debian/" value="${escapeHtml(url)}" />
+          <button class="ghost remove-endpoint" type="button">Remove</button>
+        `;
+        return row;
+      }
+
+      function readForm(form) {
+        const packages = [...form.querySelector('select[name="packages"]').selectedOptions].map(
+          (option) => option.value,
+        );
+        const packageUrls = [...form.querySelectorAll(".endpoint-row")]
+          .map((row) => ({
+            name: row.querySelector('[name="pkgName"]').value.trim(),
+            url: row.querySelector('[name="pkgUrl"]').value.trim(),
+          }))
+          .filter((item) => item.name || item.url);
+        return {
+          region: form.region.value,
+          name: form.name.value.trim(),
+          url: form.url.value.trim(),
+          description: form.description.value.trim(),
+          country: form.country.value.trim(),
+          packages,
+          packageUrls,
+        };
+      }
+
+      function renderList(element, mirrors) {
+        const query = document.getElementById("filter").value.trim().toLowerCase();
+        const visible = mirrors.filter((mirror) => {
+          if (!query) return true;
+          const blob = [mirror.name, mirror.url, mirror.description, ...(mirror.packages || [])]
+            .join(" ")
+            .toLowerCase();
+          return blob.includes(query);
+        });
+        if (!visible.length) {
+          element.innerHTML = `<p class="manage-note">No mirrors in this list.</p>`;
+          return;
+        }
+        element.innerHTML = visible
+          .map((mirror) => {
+            const packages = (mirror.packages || []).join(", ") || "—";
+            const endpoints = (mirror.packageUrls || [])
+              .map(
+                (pkg) =>
+                  `<p><code>${escapeHtml(pkg.name)}</code> <a href="${escapeHtml(pkg.url)}">${escapeHtml(pkg.url)}</a></p>`,
+              )
+              .join("");
+            return `
+              <article class="mirror-card" data-id="${mirror.id}">
+                <h2>${escapeHtml(mirror.name)}</h2>
+                <p><a href="${escapeHtml(mirror.url)}">${escapeHtml(mirror.url)}</a></p>
+                <p>${escapeHtml(mirror.description || "")}</p>
+                <p>${escapeHtml(packages)}</p>
+                ${endpoints}
+                <div class="card-actions">
+                  <button class="ghost" type="button" data-action="edit">Edit</button>
+                  <button class="ghost" type="button" data-action="delete">Delete</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function render() {
+        renderList(document.getElementById("iranList"), directory.official_iran_mirrors || []);
+        renderList(document.getElementById("globalList"), directory.global_mirrors || []);
+      }
+
+      function findMirror(id) {
+        return [...(directory.official_iran_mirrors || []), ...(directory.global_mirrors || [])].find(
+          (mirror) => String(mirror.id) === String(id),
+        );
+      }
+
+      function editCard(card) {
+        const mirror = findMirror(card.dataset.id);
+        if (!mirror) return;
+        const region = (directory.global_mirrors || []).some((item) => item.id === mirror.id)
+          ? "global"
+          : "iran";
+        card.innerHTML = `
+          <form class="edit-form">
+            <div class="form-grid">
+              <label>Region
+                <select name="region">
+                  <option value="iran" ${region === "iran" ? "selected" : ""}>Iran</option>
+                  <option value="global" ${region === "global" ? "selected" : ""}>Global</option>
+                </select>
+              </label>
+              <label>Country
+                <input name="country" value="${escapeHtml(mirror.country || "")}" />
+              </label>
+              <label>Name
+                <input name="name" required value="${escapeHtml(mirror.name)}" />
+              </label>
+              <label>URL
+                <input name="url" type="url" required value="${escapeHtml(mirror.url)}" />
+              </label>
+              <label class="wide">Description
+                <textarea name="description">${escapeHtml(mirror.description || "")}</textarea>
+              </label>
+              <label class="wide">Packages
+                <select name="packages" multiple size="8">${packageOptions(mirror.packages)}</select>
+              </label>
+            </div>
+            <div class="endpoints"></div>
+            <div class="row-actions">
+              <button class="ghost add-endpoint" type="button">Add package URL</button>
+              <button class="submit-suggestion" type="submit">Save</button>
+              <button class="ghost" type="button" data-action="cancel">Cancel</button>
+            </div>
+          </form>
+        `;
+        const endpoints = card.querySelector(".endpoints");
+        for (const pkg of mirror.packageUrls || []) {
+          endpoints.append(endpointRow(pkg.name, pkg.url));
+        }
+      }
+
+      async function loadMirrors() {
+        notice.textContent = "";
+        directory = await api("/api/admin/mirrors");
+        render();
+        const rows = [
+          ...(directory.official_iran_mirrors || []),
+          ...(directory.global_mirrors || []),
+        ];
+        if (rows.length && rows.every((mirror) => mirror.id == null)) {
+          notice.textContent =
+            "This list is the JSON file. Writes need the API database and MIRROR_ADMIN_TOKEN.";
+        }
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        gateError.textContent = "";
+        try {
+          await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ password: event.target.password.value }),
+          });
+          showApp();
+          await loadMirrors();
+        } catch (err) {
+          gateError.textContent = err.message;
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+        showGate("");
+      });
+
+      document.getElementById("filter").addEventListener("input", render);
+
+      document.getElementById("createForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        notice.textContent = "";
+        try {
+          await api("/api/admin/mirrors", {
+            method: "POST",
+            body: JSON.stringify(readForm(event.target)),
+          });
+          event.target.reset();
+          event.target.querySelector(".endpoints").replaceChildren();
+          await loadMirrors();
+          notice.textContent = "Mirror saved.";
+        } catch (err) {
+          notice.textContent = err.message;
+        }
+      });
+
+      document.getElementById("app").addEventListener("click", async (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.classList.contains("add-endpoint")) {
+          button.closest("form").querySelector(".endpoints").append(endpointRow());
+          return;
+        }
+        if (button.classList.contains("remove-endpoint")) {
+          button.closest(".endpoint-row").remove();
+          return;
+        }
+        const card = button.closest(".mirror-card");
+        if (!card) return;
+        if (button.dataset.action === "cancel") {
+          render();
+          return;
+        }
+        if (button.dataset.action === "edit") {
+          editCard(card);
+          return;
+        }
+        if (button.dataset.action === "delete") {
+          const mirror = findMirror(card.dataset.id);
+          if (!mirror || !confirm(`Delete ${mirror.name}?`)) return;
+          notice.textContent = "";
+          try {
+            await api(`/api/admin/mirrors/${card.dataset.id}`, { method: "DELETE" });
+            await loadMirrors();
+            notice.textContent = "Mirror deleted.";
+          } catch (err) {
+            notice.textContent = err.message;
+          }
+        }
+      });
+
+      document.getElementById("app").addEventListener("submit", async (event) => {
+        const form = event.target;
+        if (!form.classList.contains("edit-form")) return;
+        event.preventDefault();
+        const card = form.closest(".mirror-card");
+        notice.textContent = "";
+        try {
+          await api(`/api/admin/mirrors/${card.dataset.id}`, {
+            method: "PUT",
+            body: JSON.stringify(readForm(form)),
+          });
+          await loadMirrors();
+          notice.textContent = "Mirror updated.";
+        } catch (err) {
+          notice.textContent = err.message;
+        }
+      });
+
+      api("/api/admin/session")
+        .then(async (session) => {
+          if (!session.ok) return;
+          showApp();
+          try {
+            await loadMirrors();
+          } catch (err) {
+            notice.textContent = err.message;
+          }
+        })
+        .catch((err) => {
+          if (err.message.includes("MIRROR_ADMIN_PASSWORD")) {
+            document.getElementById("loginForm").hidden = true;
+          }
+          gateError.textContent = err.message;
+        });
+    </script>
+  </body>
+</html>

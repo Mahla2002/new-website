@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=slots" />
   </head>
 
   <body>
@@ -36,6 +36,7 @@
           <a href="#checker" data-i18n="navChecker">بررسی میرور</a>
           <a href="#mirrors" data-i18n="navMirrors">میرورها</a>
           <a href="#status" data-i18n="navStatus">وضعیت</a>
+          <a href="radar.html" data-i18n="navRadar">رادار</a>
           <a href="#mcp" data-i18n="navMcp">MCP</a>
           <a href="about.html" data-i18n="navAbout">درباره</a>
         </div>
@@ -388,7 +389,7 @@
             <div>
               <h3 data-i18n="bento1Title">پایش دوگانه سمت مرورگر و سرور</h3>
               <p data-i18n="bento1Desc">
-                وضعیت هر میرور و زیرمخزن هر ۱۵ ثانیه مستقیم از شبکه شما بررسی می‌شود و هم‌زمان در کنار داده‌های سمت سرور Uptime Kuma قرار می‌گیرد تا اختلاف ISPها فوراً مشخص شود.
+                وضعیت هر میرور و زیرمخزن هر ۱۵ ثانیه مستقیم از شبکه شما بررسی می‌شود. رادار جداگانه همان بسته‌های ثابت را با منبع رسمی مقایسه می‌کند.
               </p>
             </div>
             <div class="bento-meta">
@@ -558,56 +559,21 @@
         <div class="section-header">
           <div>
             <span class="section-index">03</span>
-            <h2 data-i18n="radarTitle">رادار زنده و ماتریس اتصال</h2>
+            <h2 data-i18n="radarTitle">رادار میرورها</h2>
             <p class="section-subtitle" data-i18n="radarSubtitle">
-              پایش مستمر توسط Uptime Kuma و ماتریس ۲۴ ساعته مرورگر
+              هر مربع یک بررسی از همان میرور است. ده بررسی آخر نشان داده می‌شود.
             </p>
           </div>
-          <div class="radar-mode-tabs" role="tablist" aria-label="Telemetry view mode">
-            <button
-              type="button"
-              id="viewMatrixBtn"
-              class="radar-mode-tab active"
-              role="tab"
-              aria-selected="true"
-              data-i18n="viewMatrix"
-            >
-              ماتریس ۲۴ ساعته
-            </button>
-            <button
-              type="button"
-              id="viewKumaBtn"
-              class="radar-mode-tab"
-              role="tab"
-              aria-selected="false"
-              data-i18n="viewKuma"
-            >
-              رادار Uptime Kuma
-            </button>
-          </div>
         </div>
+
+        <div id="auditSummary" class="audit-summary"></div>
 
         <div id="statusGrid" class="status-grid"></div>
-
-        <div class="radar-frame-wrap" id="radarIframeWrap" hidden>
-          <iframe
-            id="radarFrame"
-            src="https://status.miravaorg.ir/status/default"
-            class="radar-frame"
-            title="Mirava Live Mirror Radar"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-popups"
-          ></iframe>
-        </div>
 
         <div class="radar-actions-row">
           <a
             class="radar-external-link"
-            href="https://status.miravaorg.ir/status/default"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="مشاهده رادار کامل در پنجره جدید"
+            href="radar.html"
           >
             <span class="radar-button-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -806,6 +772,7 @@
               <li><a href="index.html" data-i18n="navHome">خانه</a></li>
               <li><a href="#mirrors" data-i18n="navMirrors">میرورها</a></li>
               <li><a href="#status" data-i18n="navStatus">وضعیت</a></li>
+              <li><a href="radar.html" data-i18n="navRadar">رادار</a></li>
               <li><a href="about.html" data-i18n="navAbout">درباره</a></li>
             </ul>
           </div>
@@ -815,8 +782,9 @@
             <ul class="footer-links">
               <li><a href="mirror.json" target="_blank" rel="noopener">mirror.json</a></li>
               <li><a href="#mcp" data-i18n="navMcp">MCP</a></li>
+              <li><a href="manage.html" data-i18n="footerManage">مدیریت میرورها</a></li>
               <li><a href="admin.html" data-i18n="footerAdmin">پنل مدیریت</a></li>
-              <li><a href="https://status.miravaorg.ir/status/default" target="_blank" rel="noopener">Uptime Kuma</a></li>
+              <li><a href="radar.html" data-i18n="navRadar">رادار</a></li>
               <li><a href="#support" data-i18n="navDonate">حمایت</a></li>
             </ul>
           </div>
@@ -977,7 +945,7 @@
       <span data-i18n="suggestionDone">پیشنهاد با موفقیت ثبت شد.</span>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=rows"></script>
     <script src="checker.js" defer></script>
     <script src="suggestion.js"></script>
     <script src="mcp.js" defer></script>
