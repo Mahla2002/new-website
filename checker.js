@@ -701,7 +701,7 @@
     hideError();
     setBusy(true);
 
-    fetch("/api/v1/check", {
+    fetch((window.MIRAVA_API_BASE || "") + "/api/v1/check", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

@@ -87,7 +87,7 @@ function loadApprovedSuggestions() {
 // Update your mirror loading to include approved suggestions
 async function loadAllMirrorsWithSuggestions() {
   try {
-    const response = await fetch("mirror.json");
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/mirror.json");
     const data = await response.json();
     const approvedSuggestions = loadApprovedSuggestions();
     

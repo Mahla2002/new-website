@@ -513,7 +513,7 @@ function render() {
 async function requestRecheck(button) {
   button.disabled = true;
   try {
-    const response = await fetch("/api/radar/recheck", {
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/api/radar/recheck", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ group: button.dataset.group, mirror: button.dataset.mirror }),
@@ -529,7 +529,7 @@ async function requestRecheck(button) {
 
 async function loadMonitor() {
   try {
-    const response = await fetch("/api/v1/availability", { cache: "no-store" });
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/api/v1/availability", { cache: "no-store" });
     if (!response.ok) throw new Error("availability");
     monitor = await response.json();
   } catch {
@@ -541,8 +541,8 @@ async function loadMonitor() {
 async function loadRadar() {
   try {
     const [summaryRes, reportRes] = await Promise.all([
-      fetch("/api/radar/summary.json", { cache: "no-store" }),
-      fetch("/api/radar/report.json", { cache: "no-store" }),
+      fetch((window.MIRAVA_API_BASE || "") + "/api/radar/summary.json", { cache: "no-store" }),
+      fetch((window.MIRAVA_API_BASE || "") + "/api/radar/report.json", { cache: "no-store" }),
     ]);
     if (!summaryRes.ok) throw new Error("summary");
     summary = await summaryRes.json();

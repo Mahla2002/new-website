@@ -1224,7 +1224,7 @@ async function loadAuditSummary() {
   if (!box) return;
   const empty = `<p class="audit-summary-empty">${t("auditEmpty")}</p>`;
   try {
-    const response = await fetch("/api/radar/summary.json", { cache: "no-store" });
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/api/radar/summary.json", { cache: "no-store" });
     if (!response.ok) throw new Error("radar");
     const data = await response.json();
     const counts = data.counts || {};
@@ -1317,7 +1317,7 @@ async function loadAvailability() {
   if (checkInProgress) return;
   checkInProgress = true;
   try {
-    const response = await fetch("/api/v1/availability", { cache: "no-store" });
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/api/v1/availability", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
       applyAvailability(data.checks);
@@ -1332,7 +1332,7 @@ async function loadAvailability() {
 
 async function loadMirrors() {
   try {
-    const response = await fetch("mirror.json");
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/mirror.json");
     const data = await response.json();
     const approvedMirrors = JSON.parse(
       localStorage.getItem("approvedMirrors") || "[]",

@@ -93,7 +93,7 @@ async function statusesFromAPI(urls) {
     statuses[url] = "checking";
   });
   try {
-    const response = await fetch("/api/v1/availability", { cache: "no-store" });
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/api/v1/availability", { cache: "no-store" });
     if (!response.ok) return statuses;
     const data = await response.json();
     const latest = new Map();
@@ -217,7 +217,7 @@ async function init() {
 
   let mirror = null;
   try {
-    const response = await fetch("mirror.json");
+    const response = await fetch((window.MIRAVA_API_BASE || "") + "/mirror.json");
     const data = await response.json();
     const all = [
       ...(data.official_iran_mirrors || []),
