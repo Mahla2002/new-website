@@ -23,6 +23,10 @@ export default defineConfig({
         { icon: 'x.com', label: 'X', href: 'https://x.com/Miravaorg' },
       ],
       head: [
+        // Picture shown when a docs link is shared in Telegram, X and so on.
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://miravaorg.ir/images/og.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
         {
           // Umami. data-domains keeps local previews out of the statistics.
           tag: 'script',
