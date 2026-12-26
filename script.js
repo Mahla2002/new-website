@@ -9,7 +9,7 @@ const langToggle = document.getElementById("langToggle");
 
 const translations = {
   fa: {
-    documentTitle: "Mirava — آینه‌های نرم‌افزاری",
+    documentTitle: "میراوا | میرورهای ایرانی npm، PyPI، Docker و لینوکس",
     navHome: "خانه",
     navChecker: "بررسی میرور",
     navMirrors: "میرورها",
