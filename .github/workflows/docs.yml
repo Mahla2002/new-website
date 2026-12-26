@@ -1,0 +1,43 @@
+name: Build docs
+
+# Rebuilds docs/ when a page in docs-site/ changes on main, and commits the result.
+on:
+  push:
+    branches: [main]
+    paths: ['docs-site/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-docs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - run: npm ci
+        working-directory: docs-site
+      - run: npm run build
+        working-directory: docs-site
+      - name: Commit the built pages
+        run: |
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "The built pages did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[docs]: rebuild the docs pages"
+          git pull --rebase origin main
+          git push origin HEAD:main
